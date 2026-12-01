@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Archie Ballinger, Resume</title>
+<meta name="description" content="Resume of Archie Ballinger, industrial designer in Melbourne: experience, education, recognition, projects and skills.">
+<meta name="author" content="Archie Ballinger">
+<meta name="theme-color" content="#110f0d">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Archie Ballinger, Resume">
+<meta property="og:description" content="Industrial designer in Melbourne. Experience, education, recognition and selected projects.">
+<meta property="og:url" content="https://archiebal0019-tech.github.io/Folio_website/resume.html">
+<meta property="og:image" content="https://archiebal0019-tech.github.io/Folio_website/images/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110f0d'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' font-weight='600' fill='%23ffb35c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=DM+Mono&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     Archie Ballinger — resume, in the dark studio folio's language
+     Warm near-black, lamp amber, grain, handwriting, pen ovals.
+     =================================================================== */
+  :root {
+    --ink: #110f0d; --ink-2: #1a1714; --ink-3: #24201c;
+    --line: rgba(239, 231, 218, .12); --line-2: rgba(239, 231, 218, .22);
+    --text: #efe7da; --muted: #9b9285; --dim: #6d665d; --amber: #ffb35c;
+    --pencil: rgba(239, 231, 218, .78);
+    --pad: clamp(16px, 2vw, 64px); --ease: cubic-bezier(.22, 1, .36, 1);
+    --bg-progress: 0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--ink); color: var(--text); scroll-behavior: smooth; }
+  body { font-family: "Inter", sans-serif; font-size: clamp(16px, .85vw, 26px); line-height: 1.55; background: transparent; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .mono { font-family: "DM Mono", monospace; font-size: clamp(13px, .68vw, 20px); line-height: 1.4; letter-spacing: .01em; }
+  .print-only { display: none !important; }
+
+  /* ---- Backdrop: the studio photo, dimmed, sinking back as you scroll ---- */
+  .bg-photo, .bg-veil, .grain { position: fixed; inset: 0; pointer-events: none; }
+  .bg-photo { z-index: -3; background: url("images/studio-backdrop.jpg") center 48% / cover no-repeat; transform: scale(1.08); filter: blur(calc(10px * var(--bg-progress))); will-change: filter; }
+  .bg-veil { z-index: -2; background: var(--ink); opacity: calc(.82 + .09 * var(--bg-progress)); }
+  .grain {
+    z-index: 90; inset: -10%; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1s steps(4) infinite;
+  }
+  @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-6%, 4%); } 50% { transform: translate(5%, -3%); } 75% { transform: translate(-3%, -6%); } 100% { transform: translate(0, 0); } }
+
+  /* ---- Hand-drawn lines, wobbled like a real pen ---- */
+  .scribble { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+  .scribble path { vector-effect: non-scaling-stroke; }
+  .scribble { clip-path: inset(-20% 100% -20% -20%); transition: clip-path .35s ease; }
+  .drawn .scribble, .scribble.on { clip-path: inset(-20% -20% -20% -20%); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1); }
+
+  /* ---- Header (identical to the folio) ---- */
+  .site-head {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 18px var(--pad); font-size: clamp(14px, .75vw, 24px); mix-blend-mode: difference; color: #fff;
+  }
+  .site-head nav { display: flex; gap: 28px; }
+  .site-head .end { justify-self: end; display: flex; gap: 22px; }
+  .site-head a { text-decoration: none; position: relative; padding: 4px 6px; }
+  .site-head .who { font-weight: 500; }
+  .site-head a .scribble { left: -9px; top: -6px; width: calc(100% + 18px); height: calc(100% + 12px); stroke-width: 1.4px; }
+  .site-head a:hover .scribble, .site-head a:focus-visible .scribble, .site-head a.here .scribble { clip-path: inset(-20% -20% -20% -20%); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1); }
+  .site-head a.here .scribble { transition-delay: 1.4s; }
+
+  /* ---- Hero: the name in handwriting, the essentials beside it ---- */
+  .cv-hero {
+    position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 32vw);
+    align-items: end; gap: 40px clamp(32px, 5vw, 120px); padding: 120px var(--pad) clamp(96px, 13vh, 170px);
+  }
+  .hero-name {
+    --fs: clamp(72px, min(12.5vw, 24vh), 460px);
+    display: flex; flex-direction: column; font-family: "Caveat", cursive; font-weight: 700; line-height: .8; font-size: var(--fs);
+    color: var(--amber); white-space: nowrap; align-items: flex-start;
+  }
+  .hero-name .word { display: inline-block; overflow: hidden; padding: .38em .3em .34em; margin: -.38em -.3em -.34em; }
+  .hero-name.landed .word { overflow: visible; }
+  .hero-name .dot-i { font-weight: 500; }
+  .ch { display: inline-block; transform: translateY(112%); animation: ch-up 1.1s var(--ease) var(--d, 0s) forwards; }
+  @keyframes ch-up { to { transform: none; } }
+  .cv-line { font-size: clamp(18px, 1.25vw, 40px); line-height: 1.4; max-width: 30ch; }
+  .cv-contact { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; color: var(--muted); }
+  .cv-contact a { text-decoration: none; width: fit-content; }
+  .cv-contact a:hover { color: var(--text); }
+  .cv-cta { position: relative; margin-top: 30px; display: flex; align-items: center; gap: 18px; }
+  .cta-note {
+    position: relative; font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(24px, 1.5vw, 46px); line-height: 1; color: var(--amber);
+    transform: rotate(-4deg) translateY(-22px); padding-left: 44px; opacity: 0; transition: opacity .7s ease;
+  }
+  .cta-note.drawn { opacity: 1; }
+  .cta-note .scribble { left: 0; top: 4px; width: 40px; height: 36px; stroke-width: 1.6px; transform: scaleX(1); }
+  .hero-hint {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) rotate(-2deg); z-index: 5;
+    font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(26px, 1.9vw, 56px); line-height: 1; color: var(--amber);
+    white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  }
+  .hero-hint.drawn { opacity: 1; }
+  .hero-hint .scribble { left: calc(100% + 4px); top: -18px; width: 1.8em; height: 1.6em; stroke-width: 1.6px; }
+
+  /* ---- Sections ---- */
+  section.block { position: relative; padding: clamp(96px, 12vw, 170px) var(--pad) 0; }
+  .sec-title { font-family: "Caveat", cursive; font-weight: 700; line-height: .85; font-size: clamp(64px, 10.5vw, 360px); margin-bottom: 28px; }
+  .sec-title sup { font-family: "Inter Tight", sans-serif; font-weight: 500; font-size: .2em; vertical-align: top; position: relative; top: .5em; margin-left: .2em; color: var(--muted); }
+
+  /* Profile: same as the folio's About — words light up as you read, headshot alongside */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "title side" "main side"; gap: 0 clamp(32px, 6vw, 96px); align-items: start; }
+  .about-title { grid-area: title; margin-bottom: 40px; }
+  .about-main { grid-area: main; min-width: 0; }
+  .about-side { grid-area: side; position: sticky; top: 90px; }
+  .reveal-text { font-family: "Inter Tight", sans-serif; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; font-size: clamp(24px, 2.5vw, 84px); }
+  .reveal-text .w { color: var(--dim); transition: color .35s ease; }
+  .reveal-text .w.on { color: var(--text); }
+  .portrait { border-radius: 3px; overflow: hidden; aspect-ratio: 704 / 1070; max-height: 78vh; margin-left: auto; background: var(--ink-2); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .stats { margin-top: 48px; border-top: 1px solid var(--line); }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .stat b { font-family: "Inter Tight", sans-serif; font-weight: 500; font-size: clamp(34px, 3.4vw, 110px); line-height: 1; letter-spacing: -.03em; }
+  .stat span { color: var(--muted); text-align: right; }
+
+  /* Timeline rows: dates on the left, the role and what it involved on the right */
+  .exp { border-top: 1px solid var(--line); }
+  .exp-row { display: grid; grid-template-columns: clamp(170px, 14vw, 460px) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); transition: background .3s ease; }
+  .exp-row .yr { color: var(--muted); }
+  .exp-row h3 { font-weight: 500; font-size: clamp(20px, 1.5vw, 48px); line-height: 1.25; }
+  .exp-row .org { display: block; color: var(--amber); margin-top: 6px; }
+  .exp-row p { color: var(--muted); max-width: 66ch; margin-top: 8px; }
+  .exp-tight .exp-row { padding: 16px 0; }
+  .exp-tight .exp-row h3 { font-size: clamp(18px, 1.2vw, 38px); }
+  .exp-tight .exp-row p { margin-top: 2px; }
+
+  /* Pencil frame that sketches round an image on hover (as on the folio's works) */
+  .w-frame { position: relative; display: block; }
+  .w-frame .clip { position: relative; display: block; overflow: hidden; background: var(--ink-2); }
+  .w-frame img { width: 100%; height: auto; transition: transform 1.1s var(--ease); }
+  .w-frame .pencil { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); color: var(--pencil); stroke-width: 1.3px; z-index: 2; }
+  @media (hover: hover) and (pointer: fine) {
+    .pcard:hover .pencil, .rec:hover .pencil { clip-path: inset(-20% -20% -20% -20%); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+    .pcard:hover img { transform: scale(1.03); }
+  }
+
+  /* Recognition: two photos at the same height, never cropped */
+  .recs { display: flex; gap: clamp(16px, 2vw, 40px); align-items: flex-start; }
+  .rec { flex: var(--r) 1 0; min-width: 0; }
+  .rec-meta { margin-top: 16px; display: grid; gap: 4px; }
+  .rec-meta .yr { color: var(--muted); }
+  .rec-meta h3 { font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(28px, 1.9vw, 60px); line-height: 1; }
+  .rec-meta p { color: var(--muted); max-width: 46ch; }
+
+  /* Projects: cards straight into the folio pages */
+  .pcards { padding-top: clamp(28px, 3vw, 64px); display: flex; gap: clamp(16px, 2vw, 40px); align-items: flex-start; }
+  .pcard { position: relative; flex: var(--r) 1 0; min-width: 0; text-decoration: none; display: block; }
+  .pc-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
+  .w-title { font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(28px, 1.9vw, 60px); line-height: 1; }
+  .pc-meta .yr { color: var(--muted); white-space: nowrap; }
+  .pc-desc { display: block; color: var(--muted); margin-top: 8px; max-width: 46ch; }
+  .w-note {
+    position: absolute; right: 6%; top: -46px; z-index: 3; font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(24px, 1.5vw, 46px);
+    line-height: 1; color: var(--amber); transform: rotate(-4deg); white-space: nowrap; opacity: 0; transition: opacity .7s ease; padding-right: 4px;
+  }
+  .w-note.drawn { opacity: 1; }
+  .w-note .scribble { left: -36px; top: 14px; width: 34px; height: 32px; stroke-width: 1.6px; }
+
+  /* Skills: the folio's capability cards */
+  .skills-sum { color: var(--muted); font-size: clamp(17px, 1.05vw, 32px); max-width: 62ch; margin-bottom: 32px; }
+  .caps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cap-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 22px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: border-color .3s ease, background .3s ease; }
+  .cap-card:hover { border-color: var(--line-2); background: var(--ink-3); }
+  .cap-card h3 { font-weight: 500; font-size: clamp(19px, 1.1vw, 36px); line-height: 1.25; }
+  .cap-card .k { color: var(--muted); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: "DM Mono", monospace; font-size: clamp(12px, .62vw, 19px); color: var(--muted); border: 1px solid var(--line-2); border-radius: 40px; padding: 4px 10px; white-space: nowrap; }
+
+  /* ---- Contact + footer (as on the folio) ---- */
+  .contact { text-align: center; padding-bottom: clamp(96px, 12vw, 170px); }
+  .contact h2 { font-family: "Caveat", cursive; font-weight: 700; line-height: .95; font-size: clamp(32px, max(8.8vw, min(11.2vw, 60px)), 330px); color: var(--amber); margin: 22px auto 36px; }
+  .contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 40px; border: 1px solid var(--line-2); text-decoration: none; transition: background .3s ease, color .3s ease, border-color .3s ease; white-space: nowrap; }
+  .pill:hover { background: var(--text); color: var(--ink); border-color: var(--text); }
+  .pill.amber { border-color: var(--amber); color: var(--amber); }
+  .pill.amber:hover { background: var(--amber); color: var(--ink); }
+  .contact-links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 32px; color: var(--muted); }
+  .contact-links a { text-decoration: none; }
+  .contact-links a:hover { color: var(--text); }
+  .site-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 26px var(--pad); border-top: 1px solid var(--line); color: var(--muted); }
+  .site-foot a { text-decoration: none; }
+  .site-foot a:hover { color: var(--text); }
+  .copy-toast {
+    position: fixed; left: 50%; bottom: 26px; z-index: 300; transform: translate(-50%, 16px); display: flex; gap: 14px; align-items: center;
+    padding: 12px 16px 12px 18px; border-radius: 40px; background: var(--text); color: var(--ink); font-size: 14px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .4s var(--ease); max-width: calc(100vw - 32px);
+  }
+  .copy-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .copy-toast a { font-family: "DM Mono", monospace; font-size: 12px; opacity: .7; white-space: nowrap; }
+
+  /* ---- Entrances ---- */
+  .load-fade { opacity: 0; transform: translateY(18px); animation: fade-up 1s var(--ease) forwards; }
+  @keyframes fade-up { to { opacity: 1; transform: none; } }
+  .rise { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .rise.in { opacity: 1; transform: none; }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1100px) { .caps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) {
+    .site-head { grid-template-columns: 1fr auto; }
+    .site-head nav { display: none; }
+    .cv-hero { grid-template-columns: 1fr; align-content: end; gap: 36px; padding-top: 110px; padding-bottom: 110px; }
+    .hero-name { --fs: clamp(56px, min(18vw, 13vh), 150px); }
+    .hero-hint { font-size: 26px; bottom: 34px; }
+    .about-grid { grid-template-columns: 1fr; grid-template-areas: "title" "side" "main"; }
+    .about-title { margin-bottom: 28px; }
+    .about-side { position: static; margin-bottom: 40px; }
+    .portrait { max-height: 62vh; margin: 0 auto; }
+    .exp-row { grid-template-columns: 1fr; gap: 6px; }
+    .recs, .pcards { flex-direction: column; gap: 56px; }
+    .rec, .pcard { flex: none; width: 100%; }
+    .w-note { top: -40px; }
+  }
+  @media (max-width: 680px) { .contact h2 { font-size: 9vw; } }
+  @media (max-width: 560px) { .caps { grid-template-columns: 1fr; } .stat span { max-width: 22ch; } }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .cv-hero { grid-template-columns: minmax(0, 1fr) minmax(260px, 40vw); padding-top: 80px; padding-bottom: 40px; }
+    .hero-name { --fs: min(11vw, 26vh); }
+    .hero-hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .grain { animation: none; }
+    .ch { animation: none; transform: none; }
+    .load-fade { animation: none; opacity: 1; transform: none; }
+    .rise { opacity: 1; transform: none; transition: none; }
+    .scribble { clip-path: none !important; transition: none !important; }
+    .w-frame .pencil { display: none; }
+  }
+
+  /* ===================================================================
+     PRINT / PDF — the same content as a clean, two-page A4 resume
+     =================================================================== */
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    html, body { background: #fff !important; color: #1a1a1a; font-size: 9pt; line-height: 1.35; }
+    .bg-photo, .bg-veil, .grain, .site-head, .hero-hint, .cv-cta, .about-side, .stats, .w-frame, .w-note, .contact h2, .contact-btns, .contact-links, .site-foot, .copy-toast, .sec-title sup { display: none !important; }
+    .print-only { display: inline !important; }
+    .rise, .load-fade { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ch { animation: none !important; transform: none !important; }
+    .mono { font-size: 8.2pt; }
+
+    .cv-hero { min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 4pt 24pt; align-items: end; padding: 0 0 9pt; border-bottom: 1.2pt solid #1a1a1a; }
+    .hero-name { --fs: 40pt; flex-direction: row; gap: .22em; color: #1a1a1a; line-height: .85; }
+    .hero-name .word { overflow: visible; padding: 0; margin: 0; }
+    .cv-hero-side { display: contents; }
+    .cv-line { grid-column: 1; grid-row: 2; font-size: 10.3pt; color: #333; max-width: none; margin-top: 2pt; }
+    .cv-contact { grid-column: 2; grid-row: 1 / span 2; align-self: end; text-align: right; align-items: flex-end; gap: 1pt; margin: 0; color: #333; font-size: 8.4pt; }
+
+    section.block { padding: 0; }
+    section.block.cv-sec { padding: 6.5pt 0; }
+    section.block.cv-profile { padding: 0; }
+    .cv-sec, .cv-profile .about-grid { display: grid; grid-template-columns: 30mm 1fr; gap: 4pt 7mm; padding: 8pt 0; border-bottom: .5pt solid #bbb; }
+    .cv-profile { padding: 0; border-bottom: 0; display: block; }
+    .cv-profile .about-grid { grid-template-areas: none; align-items: start; }
+    .sec-title, .about-title { font-size: 17pt; line-height: .95; color: #1a1a1a; margin: 0; grid-area: auto; }
+    .about-main { grid-area: auto; }
+    .reveal-text { font-family: "Inter", sans-serif; font-weight: 400; font-size: 9.4pt; letter-spacing: 0; line-height: 1.42; }
+    .reveal-text .w { color: #1a1a1a !important; }
+
+    .exp { border-top: 0; }
+    .exp-row { display: grid; grid-template-columns: 1fr auto; gap: 0 12pt; padding: 3.5pt 0; border-bottom: 0; border-top: .5pt solid #e2e2e2; break-inside: avoid; }
+    .exp-row:first-child { border-top: 0; padding-top: 0; }
+    .exp-row .yr { order: 2; text-align: right; color: #555; white-space: nowrap; }
+    .exp-row h3 { font-size: 9.8pt; font-weight: 600; }
+    .exp-row .org { color: #8a4b00; font-size: 8.2pt; margin-top: 1pt; }
+    .exp-row p { color: #333; max-width: none; margin-top: 1.5pt; }
+    .exp-tight { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+    .exp-tight .exp-row { padding: 3pt 0; }
+    .exp-tight .exp-row:nth-child(2) { border-top: 0; padding-top: 0; }
+    .exp-tight .exp-row h3 { font-size: 9.2pt; font-weight: 400; }
+    .exp-tight .exp-row p { font-size: 8.4pt; }
+
+    .recs, .pcards { display: block; }
+    .rec, .pcard { display: block; padding: 4.5pt 0; border-top: .5pt solid #e2e2e2; break-inside: avoid; }
+    .rec:first-child, .pcard:first-child { border-top: 0; padding-top: 0; }
+    .rec-meta { display: grid; grid-template-columns: 1fr auto; gap: 0 12pt; margin: 0; }
+    .rec-meta .yr { grid-column: 2; grid-row: 1; text-align: right; color: #555; }
+    .rec-meta h3, .w-title { font-family: "Inter", sans-serif; font-size: 9.8pt; font-weight: 600; line-height: 1.3; }
+    .rec-meta p, .pc-desc { grid-column: 1 / -1; color: #333; max-width: none; margin-top: 1pt; }
+    .pc-meta { margin: 0; }
+    .pc-meta .yr { color: #555; }
+
+    .skills-sum { color: #333; font-size: 9.2pt; max-width: none; margin-bottom: 5pt; }
+    .caps { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt 8mm; }
+    .cap-card { display: block; min-height: 0; padding: 0; background: none; border: 0; }
+    .cap-card .k { margin-bottom: 2pt !important; }
+    .cap-card .k { color: #555; margin: 0; }
+    .cap-card h3 { display: none; }
+    .chips { gap: 0 .3em; }
+    .chip { color: #333; border: 0; font-family: "Inter", sans-serif; font-size: 9pt; padding: 0; white-space: normal; }
+    .chip:not(:last-child)::after { content: ","; }
+
+    .contact { text-align: left; padding: 8pt 0 0; }
+    .contact > .mono { color: #333 !important; font-family: "Inter", sans-serif; font-size: 9pt; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="bg-veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head load-fade" style="animation-delay:.6s">
+  <a class="who" href="index.html">Archie Ballinger</a>
+  <nav aria-label="Folio sections"><a href="index.html#work">Work<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a><a href="index.html#about">About<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a><a href="#contact">Contact<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a></nav>
+  <div class="end"><a href="resume.html" aria-current="page" class="here">Resume<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a><a href="mailto:archie.bal0019@gmail.com">Email<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a></div>
+</header>
+
+<main id="top">
+  <section class="cv-hero">
+    <div class="cv-hero-main">
+      <h1 class="hero-name cv-name" aria-label="Archie Ballinger, resume"><span class="word" aria-hidden="true"><span class="ch" style="--d:0.05s">A</span><span class="ch" style="--d:0.10s">r</span><span class="ch" style="--d:0.14s">c</span><span class="ch" style="--d:0.18s">h</span><span class="ch dot-i" style="--d:0.23s">i</span><span class="ch" style="--d:0.27s">e</span></span> <span class="word" aria-hidden="true"><span class="ch" style="--d:0.32s">B</span><span class="ch" style="--d:0.36s">a</span><span class="ch" style="--d:0.41s">l</span><span class="ch" style="--d:0.45s">l</span><span class="ch dot-i" style="--d:0.50s">i</span><span class="ch" style="--d:0.55s">n</span><span class="ch" style="--d:0.59s">g</span><span class="ch" style="--d:0.64s">e</span><span class="ch" style="--d:0.68s">r</span></span></h1>
+    </div>
+    <div class="cv-hero-side load-fade" style="animation-delay:.75s">
+      <p class="cv-line">Industrial designer working on safety-critical and sustainability problems, from research and electronics to prototypes that actually work.</p>
+      <div class="cv-contact mono">
+        <a href="mailto:archie.bal0019@gmail.com">archie.bal0019@gmail.com</a>
+        <a href="tel:+61478717063">0478 717 063</a>
+        <span>Coburg, Melbourne VIC</span>
+        <a href="https://www.linkedin.com/in/archie-ballinger-32a596300/" target="_blank" rel="noopener">linkedin.com/in/archie-ballinger</a>
+        <a class="print-only" href="https://archiebal0019-tech.github.io/Folio_website/">archiebal0019-tech.github.io/Folio_website</a>
+      </div>
+      <div class="cv-cta">
+        <a class="pill amber" href="Archie-Ballinger-Resume-2026.pdf" download>Download PDF</a>
+        <span class="cta-note" data-draw>2 pages, A4<svg class="scribble " viewBox="0 0 44 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M40,3 C30,13 18,20 7,33"/><path pathLength="1" d="M5,22 L6,34 L17,32"/></svg></span>
+      </div>
+    </div>
+    <span class="hero-hint" data-draw>scroll to see more<svg class="scribble " viewBox="0 0 44 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M2,5 C18,1 33,9 36,32"/><path pathLength="1" d="M27,25 L36,33 L41,22"/></svg></span>
+  </section>
+
+  <section class="block cv-sec cv-profile" id="profile">
+    <div class="about-grid">
+      <h2 class="sec-title about-title rise">Profile</h2>
+      <div class="about-main">
+        <p class="reveal-text">Industrial designer with a Bachelor of Industrial Design (Honours) from RMIT, majoring in Advanced Manufacturing, with two years of industrial design experience across freelance work and a studio technician role at RMIT. I chose industrial design because I wanted to work in a field where I could be creative, practical and help people through design. I have experience across user research, CAD, electronic design and prototyping, and I’m looking forward to joining a team where I can expand my skills and meet new people.</p>
+        <div class="stats rise">
+          <div class="stat"><b>7</b><span class="mono">years as a surf lifesaver &amp; squad coach</span></div>
+          <div class="stat"><b>2</b><span class="mono">police clients, Victoria and WA</span></div>
+          <div class="stat"><b>1</b><span class="mono">incubator: RMIT Activator FounderHUB</span></div>
+        </div>
+      </div>
+      <div class="about-side rise"><div class="portrait"><img src="images/portrait.jpg" alt="Archie Ballinger, industrial designer" decoding="async"></div></div>
+    </div>
+  </section>
+
+<section class="block cv-sec " id="experience"><h2 class="sec-title rise">Experience<sup>(4)</sup></h2><div class="cv-body"><div class="exp"><div class="exp-row rise"><span class="yr mono">May 2026 – Now</span><div class="what"><h3>Freelance Industrial Designer</h3><span class="org mono">Victoria Police</span><p>Designing a housing unit for CAN bus units used in Victoria Police vehicles: a practical, reliable enclosure for vehicle use, designed for durability, fit, function and ease of installation.</p></div></div><div class="exp-row rise"><span class="yr mono">Mar 2026 – Now</span><div class="what"><h3>Freelance Industrial Designer</h3><span class="org mono">Western Australia Police</span><p>Designing a laser mounting system for laser alignment with heads-up display and calibration, focused on component fit and production requirements, turning a functional need into a manufacturable solution.</p></div></div><div class="exp-row rise"><span class="yr mono">Nov 2019 – Now</span><div class="what"><h3>Pool Supervisor &amp; Squad Coach</h3><span class="org mono">Elite Swimming</span><p>Coach developing swimmers across a range of ages and abilities while supporting daily pool operations, staff coordination and safety procedures. Built strong relationships with families, including children with disability, and respond calmly to incidents.</p></div></div><div class="exp-row rise"><span class="yr mono">Feb 2022 – Nov 2024</span><div class="what"><h3>Studio Technician</h3><span class="org mono">RMIT University</span><p>Supported students and staff in the industrial design studio through 3D printing, 3D scanning, technical troubleshooting and workshop support, plus documentation, equipment setup and keeping the studio safe and organised.</p></div></div></div></div></section>
+
+<section class="block cv-sec " id="education"><h2 class="sec-title rise">Education</h2><div class="cv-body"><div class="exp"><div class="exp-row rise"><span class="yr mono">Feb 2022 – Jun 2026</span><div class="what"><h3>Bachelor of Industrial Design (Honours)</h3><span class="org mono">RMIT University · Major in Advanced Manufacturing</span><p>Honours project: IMPACT, a real-time concussion detection mouthguard for AFL athletes, with custom electronics and a live medical dashboard.</p></div></div></div></div></section>
+
+<section class="block cv-sec " id="recognition"><h2 class="sec-title rise">Recognition</h2><div class="cv-body"><div class="recs"><article class="rec rise" style="--r:1.4993"><div class="w-frame"><span class="clip"><img src="images/impact-founderhub-cohort.jpg" alt="The RMIT Activator FounderHUB cohort" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div><div class="rec-meta"><span class="yr mono">Oct 2026</span><h3>RMIT Activator FounderHUB Incubator</h3><p>Completed the incubator with IMPACT and pitched it at FounderHUB Pitch Night.</p></div></article><article class="rec rise" style="--r:0.7500"><div class="w-frame"><span class="clip"><img src="images/impact-exhibition-stand.jpg" alt="The IMPACT stand at the RMIT graduate exhibition" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div><div class="rec-meta"><span class="yr mono">2026</span><h3>RMIT graduate exhibition</h3><p>IMPACT exhibited at the RMIT Industrial Design graduate exhibition.</p></div></article></div></div></section>
+
+<section class="block cv-sec " id="projects"><h2 class="sec-title rise">Projects<sup>(3)</sup></h2><div class="cv-body"><div class="pcards"><a class="pcard rise" href="index.html#impact" style="--r:1.2799"><span class="w-frame"><span class="clip"><img src="images/mouthguard-card.jpg" alt="IMPACT" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></span><span class="pc-meta"><span class="w-title">IMPACT</span><span class="yr mono">2026 · Honours</span></span><span class="pc-desc">Concussion detection mouthguard with impact sensing, LED and Bluetooth alerts, and a live dashboard for medical staff.</span><span class="w-note" data-draw>my honours project<svg class="scribble " viewBox="0 0 44 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M40,3 C30,13 18,20 7,33"/><path pathLength="1" d="M5,22 L6,34 L17,32"/></svg></span></a><a class="pcard rise" href="index.html#uvc-cleaner" style="--r:1.2704"><span class="w-frame"><span class="clip"><img src="images/uvc-card.jpg" alt="UVC Tool Cleaner" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></span><span class="pc-meta"><span class="w-title">UVC Tool Cleaner</span><span class="yr mono">Medical design</span></span><span class="pc-desc">Chemical-free UV-C disinfection so single-use tools can be reused. Push, twist, timer; reviewed by an NHS doctor.</span></a><a class="pcard rise" href="index.html#ducky" style="--r:1.3482"><span class="w-frame"><span class="clip"><img src="images/ducky-finished-model.jpg" alt="Ducky" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></span><span class="pc-meta"><span class="w-title">Ducky</span><span class="yr mono">2025 · Art toy</span></span><span class="pc-desc">A 30 cm backpacking collectible: sketched, sculpted in ZBrush, 3D-printed and hand-finished.</span></a></div></div></section>
+
+<section class="block cv-sec " id="skills"><h2 class="sec-title rise">Skills</h2><div class="cv-body"><p class="skills-sum rise">My key strengths are 3D CAD modelling, concept development, rapid prototyping and design for manufacture, with hands-on experience in 3D printing, materials selection, technical drawings and product visualisation, taking designs from first sketches through to physical prototypes. Swim coaching, surf lifesaving and volunteering have made me confident with people, quick to solve problems and calm in busy, high-pressure environments.</p><div class="caps"><div class="cap-card rise"><div><div class="k mono">Research</div><h3>Finding the real problem</h3></div><div class="chips"><span class="chip">User research</span><span class="chip">Concept development</span><span class="chip">Systems &amp; service design</span><span class="chip">UX &amp; UI design</span></div></div><div class="cap-card rise"><div><div class="k mono">Form</div><h3>Sketch to finished surface</h3></div><div class="chips"><span class="chip">Sketching</span><span class="chip">3D CAD · Fusion 360</span><span class="chip">Technical drawings</span><span class="chip">KeyShot</span><span class="chip">Blender &amp; ZBrush</span><span class="chip">Product visualisation</span></div></div><div class="cap-card rise"><div><div class="k mono">Making</div><h3>Prototypes that actually work</h3></div><div class="chips"><span class="chip">Rapid prototyping</span><span class="chip">3D printing &amp; scanning</span><span class="chip">CNC machining</span><span class="chip">Materials selection</span><span class="chip">Design for manufacture</span></div></div><div class="cap-card rise"><div><div class="k mono">Electronics</div><h3>Boards and firmware</h3></div><div class="chips"><span class="chip">PCB design &amp; build</span><span class="chip">Arduino firmware</span></div></div></div></div></section>
+
+<section class="block cv-sec " id="awards"><h2 class="sec-title rise">Awards<sup>(7)</sup></h2><div class="cv-body"><div class="exp exp-tight"><div class="exp-row rise"><span class="yr mono">2026</span><div class="what"><h3>CPR &amp; First Aid Certificate</h3></div></div><div class="exp-row rise"><span class="yr mono">2021</span><div class="what"><h3>Woolamai SLSC Patrol Captain</h3></div></div><div class="exp-row rise"><span class="yr mono">2020</span><div class="what"><h3>School Captain, Brunswick Secondary College</h3></div></div><div class="exp-row rise"><span class="yr mono">2019 – 20</span><div class="what"><h3>National-level swimmer, Australian Championships</h3></div></div><div class="exp-row rise"><span class="yr mono">2019</span><div class="what"><h3>Duke of Edinburgh’s International Award</h3></div></div><div class="exp-row rise"><span class="yr mono">2018</span><div class="what"><h3>Victorian Young Leaders to China</h3></div></div><div class="exp-row rise"><span class="yr mono">2016</span><div class="what"><h3>Minister for Emergency Services Award for Bravery</h3></div></div></div></div></section>
+
+<section class="block cv-sec " id="volunteering"><h2 class="sec-title rise">Volunteering</h2><div class="cv-body"><div class="exp"><div class="exp-row rise"><span class="yr mono">2026</span><div class="what"><h3>Course Management Assistant</h3><span class="org mono">Connor’s Run</span><p>Supported runners along the route with guidance, motivation and safety oversight, helping coordinate course flow so participants had a well-organised event.</p></div></div><div class="exp-row rise"><span class="yr mono">2021 – 2024</span><div class="what"><h3>Guest Lecturer</h3><span class="org mono">Australian Catholic University · Speech Pathology</span><p>Delivered guest lectures to speech pathology students, sharing practical insights and connecting real-world experience with theory and professional practice.</p></div></div><div class="exp-row rise"><span class="yr mono">2015 – 2022</span><div class="what"><h3>Surf Lifesaver</h3><span class="org mono">Woolamai SLSC</span><p>Patrol duties, beach safety and emergency response; Patrol Captain in 2021, coordinating team responsibilities and safety standards.</p></div></div><div class="exp-row rise"><span class="yr mono">2018 – 2020</span><div class="what"><h3>Volunteer</h3><span class="org mono">Foodbank</span><p>Packed food orders for community organisations supporting food-relief programs for people and families in need.</p></div></div></div></div></section>
+
+<section class="block cv-sec " id="fundraising"><h2 class="sec-title rise">Fundraising</h2><div class="cv-body"><div class="exp exp-tight"><div class="exp-row rise"><span class="yr mono">2026</span><div class="what"><h3>Swim challenge for breast cancer</h3><p>Swam 27 km to raise funds for breast cancer</p></div></div><div class="exp-row rise"><span class="yr mono">2026</span><div class="what"><h3>The Push-Up Challenge Australia</h3><p>Completed a physical fundraising challenge to raise awareness for mental health, showing discipline, fitness and commitment to community wellbeing</p></div></div><div class="exp-row rise"><span class="yr mono">2020 – 2026</span><div class="what"><h3>Laps for Life</h3><p>Annual swimming fundraiser for mental health support</p></div></div><div class="exp-row rise"><span class="yr mono">2020 – 2026</span><div class="what"><h3>Movember</h3><p>Annual fundraising for men’s health, mental health, suicide prevention and cancer awareness</p></div></div></div></div></section>
+
+
+  <section class="block contact" id="contact">
+    <span class="mono rise" style="color:var(--muted)">References available on request</span>
+    <h2 class="rise"><span style="white-space:nowrap">Looking for a designer?</span> <span style="white-space:nowrap">Let’s talk.</span></h2>
+    <div class="contact-btns rise"><a class="pill amber" href="Archie-Ballinger-Resume-2026.pdf" download>Download PDF</a><a class="pill" href="mailto:archie.bal0019@gmail.com">archie.bal0019@gmail.com</a></div>
+    <div class="contact-links mono rise">
+      <a href="tel:0478717063">0478 717 063</a>
+      <a href="https://www.linkedin.com/in/archie-ballinger-32a596300/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="index.html#work">View the work</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot mono">
+  <span>© 2026 Archie Ballinger · Melbourne, VIC</span>
+  <span style="display:flex;gap:22px"><a href="index.html">Folio</a><a href="https://www.linkedin.com/in/archie-ballinger-32a596300/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:archie.bal0019@gmail.com">Email</a></span>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  /* Backdrop: the studio sinks back as you scroll, and comes up again at "Let's talk" */
+  var bgTick = false;
+  function bg() {
+    bgTick = false;
+    var p = clamp(window.scrollY / (window.innerHeight * 1.2), 0, 1);
+    p = p * p * (3 - 2 * p);
+    var ct = document.getElementById('contact');
+    if (ct) {
+      var c = clamp((window.innerHeight - ct.getBoundingClientRect().top) / (window.innerHeight * 0.9), 0, 1);
+      p *= 1 - c * c * (3 - 2 * c);
+    }
+    root.style.setProperty('--bg-progress', p.toFixed(4));
+  }
+  if (!reduced) { window.addEventListener('scroll', function () { if (!bgTick) { bgTick = true; requestAnimationFrame(bg); } }, { passive: true }); bg(); }
+  else root.style.setProperty('--bg-progress', '.5');
+
+  /* Scroll-in rises */
+  var rises = document.querySelectorAll('.rise');
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    rises.forEach(function (el) { io.observe(el); });
+  } else rises.forEach(function (el) { el.classList.add('in'); });
+
+  /* Profile: words light up as you read down */
+  var rt = document.querySelector('.reveal-text'), words = [];
+  if (rt) {
+    var text = rt.textContent.trim().replace(/\s+/g, ' ');
+    rt.setAttribute('aria-label', text);
+    rt.textContent = '';
+    words = text.split(' ').map(function (w) {
+      var s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.setAttribute('aria-hidden', 'true');
+      rt.appendChild(s); rt.appendChild(document.createTextNode(' ')); return s;
+    });
+    var lit = -1, rtTick = false;
+    var paint = function () {
+      rtTick = false;
+      var r = rt.getBoundingClientRect(), vh = window.innerHeight;
+      var n = Math.round(clamp((vh * 0.85 - r.top) / (r.height + vh * 0.2), 0, 1) * words.length);
+      if (n === lit) return;
+      lit = n; words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    if (reduced) words.forEach(function (w) { w.classList.add('on'); });
+    else { window.addEventListener('scroll', function () { if (!rtTick) { rtTick = true; requestAnimationFrame(paint); } }, { passive: true }); paint(); }
+  }
+
+  /* Hand-drawn bits draw themselves as they come into view */
+  var draws = [].slice.call(document.querySelectorAll('[data-draw]'));
+  if (!('IntersectionObserver' in window) || reduced) draws.forEach(function (d) { d.classList.add('drawn'); });
+  else {
+    var dio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        setTimeout(function () { el.classList.add('drawn'); }, el.classList.contains('hero-hint') ? 1900 : el.classList.contains('cta-note') ? 1500 : 300);
+        dio.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    draws.forEach(function (d) { dio.observe(d); });
+  }
+
+  /* once the name has risen in, stop clipping it so no stroke of the handwriting is cut */
+  var hn = document.querySelector('.hero-name'), chs = document.querySelectorAll('.hero-name .ch');
+  if (hn && chs.length) {
+    if (reduced) hn.classList.add('landed');
+    else chs[chs.length - 1].addEventListener('animationend', function () { hn.classList.add('landed'); }, { once: true });
+  }
+
+  /* Printing: show everything fully */
+  window.addEventListener('beforeprint', function () {
+    rises.forEach(function (e) { e.classList.add('in'); });
+    words.forEach(function (w) { w.classList.add('on'); });
+  });
+
+  /* Email: copy it, with the mail app one tap away (same as the folio) */
+  var toast = document.createElement('div');
+  toast.className = 'copy-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  var tt = 0;
+  function show(addr, href) {
+    toast.innerHTML = '';
+    var s = document.createElement('span'); s.textContent = 'Email copied: ' + addr;
+    var a = document.createElement('a'); a.href = href; a.textContent = 'Open mail app';
+    toast.appendChild(s); toast.appendChild(a); toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  }
+  function legacy(t) {
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok;
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (l) {
+    l.addEventListener('click', function (e) {
+      if (toast.contains(l)) return;
+      var href = l.getAttribute('href'), addr = href.slice(7).split('?')[0];
+      e.preventDefault();
+      var fb = function () { if (legacy(addr)) show(addr, href); else location.href = href; };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(function () { show(addr, href); }, fb); else fb();
+    });
+  });
+})();
+</script>
+</body>
+</html>

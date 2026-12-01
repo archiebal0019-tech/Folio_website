@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" class="intro-on">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Archie Ballinger, Industrial Designer</title>
+<meta name="description" content="Portfolio of Archie Ballinger, industrial designer in Melbourne working on medical devices, protective wearables, sustainable product systems and 3D visualisation.">
+<meta name="theme-color" content="#110f0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Archie Ballinger, Industrial Designer">
+<meta property="og:description" content="Medical devices, protective wearables, sustainable systems and 3D visualisation.">
+<meta property="og:url" content="https://archiebal0019-tech.github.io/Folio_website/">
+<meta property="og:image" content="https://archiebal0019-tech.github.io/Folio_website/images/mouthguard-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110f0d'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' font-weight='600' fill='%23ffb35c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=DM+Mono&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     Archie Ballinger — dark studio folio
+     Warm near-black, lamp amber, grain. Inter Tight / Inter / DM Mono.
+     =================================================================== */
+  :root {
+    --ink: #110f0d;
+    --ink-2: #1a1714;
+    --ink-3: #24201c;
+    --line: rgba(239, 231, 218, .12);
+    --line-2: rgba(239, 231, 218, .22);
+    --text: #efe7da;
+    --muted: #9b9285;
+    --dim: #6d665d;
+    --amber: #ffb35c;
+    --pad: clamp(16px, 2vw, 64px);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    /* names the intro script and styles expect */
+    --bg: var(--ink); --main: var(--text); --grey-text: var(--muted); --grey-text-2: var(--dim);
+    --grey-border: var(--line); --grey-border-label: var(--line-2); --grey-back: var(--ink-2); --btn-color: var(--ink-2);
+    --bg-progress: 0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--ink); color: var(--text); scroll-behavior: smooth; }
+  body { font-family: "Inter", sans-serif; font-size: clamp(16px, .85vw, 26px); line-height: 1.55; background: transparent; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .mono { font-family: "DM Mono", monospace; font-size: clamp(13px, .68vw, 20px); line-height: 1.4; letter-spacing: .01em; }
+
+  /* ---- Backdrop: the studio photo, dimmed, sinking further back as you scroll ---- */
+  .bg-photo, .bg-veil, .grain { position: fixed; inset: 0; pointer-events: none; }
+  .bg-photo {
+    z-index: -3; background: var(--backdrop-img, url("images/studio-backdrop.jpg")) center 48% / cover no-repeat;
+    transform: scale(1.08); filter: blur(calc(10px * var(--bg-progress))); will-change: filter;
+  }
+  .bg-veil { z-index: -2; background: var(--ink); opacity: calc(.82 + .09 * var(--bg-progress)); }
+  .grain {
+    z-index: 90; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1s steps(4) infinite;
+  }
+  @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-6%, 4%); } 50% { transform: translate(5%, -3%); } 75% { transform: translate(-3%, -6%); } 100% { transform: translate(0, 0); } }
+  .grain { inset: -10%; }
+
+  /* ---- Header ---- */
+  .site-head {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 18px var(--pad); font-size: clamp(14px, .75vw, 24px); mix-blend-mode: difference; color: #fff;
+  }
+  .site-head nav { display: flex; gap: 28px; }
+  .site-head .end { justify-self: end; display: flex; gap: 22px; }
+  .site-head a { text-decoration: none; position: relative; }
+  .site-head a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .site-head a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .site-head .who { font-weight: 500; }
+
+  /* ---- Hero: the name, with the work orbiting it ---- */
+  .hero-track { position: relative; height: 290vh; }
+  .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .hero-name {
+    position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .24em; padding-bottom: 8vh;
+    font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.045em; line-height: .86;
+    font-size: clamp(64px, 11.4vw, 440px); color: var(--amber); pointer-events: none; white-space: nowrap;
+    transition: opacity .45s ease, color .45s ease;
+  }
+  .hero-name .word { display: inline-block; overflow: hidden; padding: .04em .02em .12em; margin: -.04em 0 -.12em; }
+  .ch { display: inline-block; transform: translateY(112%); animation: ch-up 1.1s var(--ease) var(--d, 0s) forwards; }
+  @keyframes ch-up { to { transform: none; } }
+  .hero-stage.peek .hero-name { opacity: .28; }
+  .hero-line {
+    position: absolute; left: 0; right: 0; margin: 0 auto; top: calc(46% + clamp(48px, 7vw, 250px)); z-index: 5;
+    width: min(max(560px, 30vw), 86vw); text-align: center; font-size: clamp(15px, 1vw, 30px); line-height: 1.5; color: var(--text);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, .7); pointer-events: none;
+  }
+  .hero-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: flex; justify-content: space-between; z-index: 3; color: var(--muted); pointer-events: none; }
+  .orb {
+    position: absolute; left: 0; top: 0; width: var(--ow, 190px); aspect-ratio: 4 / 3; z-index: 1; padding: 0;
+    transform: translate3d(var(--x, -999px), var(--y, -999px), 0) translate(-50%, -50%) scale(var(--s, 1));
+    will-change: transform; border-radius: 3px; overflow: visible;
+  }
+  .orb img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; filter: brightness(var(--b, 1)); transition: filter .35s ease, transform .5s var(--ease); }
+  .orb.front { z-index: 3; }
+  .orb:hover img, .orb:focus-visible img { filter: brightness(1.05); transform: scale(1.06); }
+  .orb .tip {
+    position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); white-space: nowrap; text-align: left;
+    font-size: 13px; line-height: 1.3; opacity: 0; transition: opacity .25s ease; pointer-events: none; text-shadow: 0 1px 10px rgba(0, 0, 0, .8);
+  }
+  .orb .tip b { display: block; font-weight: 500; font-size: 15px; }
+  .orb.flip .tip { left: auto; right: calc(100% + 14px); text-align: right; }
+  .orb:hover .tip, .orb:focus-visible .tip { opacity: 1; }
+  .orb-fly { display: block; width: 100%; height: 100%; opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(1.6) rotate(var(--fr, 0deg)); }
+  .orbits-on .orb-fly { opacity: 1; transform: none; transition: transform 1.5s var(--ease) var(--fd, 0s), opacity .7s ease var(--fd, 0s); }
+
+  /* ---- Sections ---- */
+  section.block { position: relative; padding: clamp(96px, 12vw, 170px) var(--pad) 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .sec-title { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; line-height: .9; font-size: clamp(56px, 9vw, 300px); }
+  .sec-title sup { font-size: .2em; letter-spacing: 0; vertical-align: top; position: relative; top: .5em; margin-left: .2em; color: var(--muted); font-weight: 500; }
+  .sec-sub { color: var(--muted); max-width: 40ch; margin-top: 16px; }
+
+  /* ---- Works: big heading, Grid / Full switch, staggered three-column grid ---- */
+  .work.block { padding-left: clamp(20px, 1.05vw, 48px); padding-right: clamp(20px, 1.05vw, 48px); }
+  .works-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+  .works-title { font-family: "Inter Tight", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: -.04em; line-height: 1; font-size: clamp(64px, 8.4vw, 280px); }
+  .works-title sup { font-size: .3em; letter-spacing: -.02em; font-weight: 500; vertical-align: top; position: relative; top: .1em; margin-left: .12em; }
+  .works-sub { color: var(--muted); font-size: clamp(14px, .75vw, 24px); line-height: 1.4; font-weight: 500; max-width: 46ch; margin-top: 14px; }
+  .views { display: flex; gap: clamp(32px, 9vw, 200px); padding-bottom: 4px; padding-right: clamp(0px, 8vw, 140px); }
+  .views button { font-family: "Inter Tight", sans-serif; font-weight: 500; font-size: clamp(22px, 1.6vw, 56px); letter-spacing: -.02em; color: var(--dim); display: inline-flex; align-items: center; gap: 10px; transition: color .25s ease; }
+  .views button[aria-pressed="true"], .views button:hover { color: var(--text); }
+  .views svg { width: 15px; height: 15px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: clamp(36px, 5vw, 64px); }
+  .chipbtn { font-size: clamp(13px, .68vw, 20px); font-weight: 500; text-transform: uppercase; color: var(--dim); transition: color .2s ease; padding: 2px 0; }
+  .chipbtn:hover, .chipbtn[aria-pressed="true"] { color: var(--text); }
+  .chipbtn .n { font-size: 11px; margin-left: 4px; vertical-align: top; }
+
+  .work[data-view="grid"] .work-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 70px 6px; align-items: center; }
+  .work[data-view="full"] .work-list { display: flex; flex-direction: column; gap: 0; margin: 0 -20px; }
+  .work-item[hidden] { display: none !important; }
+  .w-link { display: block; width: 100%; text-align: left; text-decoration: none; }
+  .work-item { transition: opacity .4s ease; }
+  @media (hover: hover) and (pointer: fine) { .work[data-view="grid"] .work-list:hover .work-item:not(:hover) { opacity: .32; } }
+  .w-meta { color: var(--muted); font-size: clamp(13px, .68vw, 20px); font-weight: 500; text-transform: uppercase; line-height: 1.1; margin-bottom: 10px; }
+  .w-frame { position: relative; overflow: hidden; aspect-ratio: 458 / 481; background: var(--ink-2); }
+  .work-item.tall .w-frame { aspect-ratio: 458 / 641; }
+  .w-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .w-link:hover .w-frame img { transform: scale(1.03); }
+  .w-title { margin-top: 12px; font-size: clamp(14px, .75vw, 24px); font-weight: 500; letter-spacing: -.01em; }
+  .w-full { display: none; }
+  .lidar-crop { object-position: 50% 28%; }
+
+  /* Full view: one project per screen, sharp frame over its own blurred light */
+  .work[data-view="full"] .w-grid { display: none; }
+  .work[data-view="full"] .w-full { display: block; }
+  .w-full { --fw: min(52vw, 82vh, 1700px); position: relative; height: 96vh; height: 96svh; min-height: 420px; overflow: hidden; border-top: 1px solid var(--line); }
+  .w-full .blur { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(36px) brightness(.42) saturate(1.1); transform: scale(var(--bs, 1.05)); }
+  .w-full .frame {
+    position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: var(--fw); aspect-ratio: 4 / 3;
+  }
+  .w-full .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .w-full:hover .frame img { transform: scale(1.025); }
+  .w-full .frame i { position: absolute; width: 18px; height: 18px; border-color: var(--text); border-style: solid; border-width: 0; opacity: .8; }
+  .w-full .frame i:nth-of-type(1) { left: -12px; top: -12px; border-left-width: 1px; border-top-width: 1px; }
+  .w-full .frame i:nth-of-type(2) { right: -12px; top: -12px; border-right-width: 1px; border-top-width: 1px; }
+  .w-full .frame i:nth-of-type(3) { left: -12px; bottom: -12px; border-left-width: 1px; border-bottom-width: 1px; }
+  .w-full .frame i:nth-of-type(4) { right: -12px; bottom: -12px; border-right-width: 1px; border-bottom-width: 1px; }
+  .w-full .side { position: absolute; top: 47%; transform: translateY(-50%); font-family: "Inter Tight", sans-serif; font-weight: 500; letter-spacing: -.02em; font-size: clamp(20px, 1.9vw, 64px); }
+  .w-full .side.l { left: var(--pad); }
+  .w-full .side.r { right: var(--pad); text-align: right; }
+  .w-full .cap { position: absolute; left: 50%; top: calc(47% + var(--fw) * .375 + 20px); transform: translateX(-50%); white-space: nowrap; font-size: clamp(13px, .7vw, 22px); font-weight: 500; text-transform: uppercase; }
+
+  /* ---- About ---- */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .reveal-text { font-family: "Inter Tight", sans-serif; font-weight: 500; letter-spacing: -.02em; line-height: 1.18; font-size: clamp(26px, 3.1vw, 104px); }
+  .reveal-text .w { color: var(--dim); transition: color .35s ease; }
+  .reveal-text .w.on { color: var(--text); }
+  .about-side { position: sticky; top: 90px; }
+  .portrait { border-radius: 3px; overflow: hidden; aspect-ratio: 704 / 1070; max-height: 78vh; margin-left: auto; background: var(--ink-2); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .facts { margin-top: 40px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+  .stats { margin-top: 48px; border-top: 1px solid var(--line); }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .stat b { font-family: "Inter Tight", sans-serif; font-weight: 500; font-size: clamp(34px, 3.4vw, 110px); line-height: 1; letter-spacing: -.03em; }
+  .stat span { color: var(--muted); text-align: right; }
+
+  .caps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .cap-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 22px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: border-color .3s ease, background .3s ease; }
+  .cap-card:hover { border-color: var(--line-2); background: var(--ink-3); }
+  .cap-card h3 { font-weight: 500; font-size: clamp(19px, 1.1vw, 36px); line-height: 1.25; }
+  .cap-card .k { color: var(--muted); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: "DM Mono", monospace; font-size: clamp(12px, .62vw, 19px); color: var(--muted); border: 1px solid var(--line-2); border-radius: 40px; padding: 4px 10px; white-space: nowrap; }
+
+  .exp { margin-top: 28px; border-top: 1px solid var(--line); }
+  .exp-row { display: grid; grid-template-columns: clamp(150px, 12vw, 420px) minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .exp-row .yr { color: var(--muted); }
+  .exp-row h3 { font-weight: 500; font-size: clamp(19px, 1.5vw, 48px); line-height: 1.25; }
+  .exp-row .org { color: var(--muted); text-align: right; }
+
+  /* ---- Contact + footer ---- */
+  .contact { text-align: center; padding-bottom: clamp(96px, 12vw, 170px); }
+  .contact h2 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; line-height: .95; font-size: clamp(48px, 7.6vw, 290px); color: var(--amber); max-width: 13ch; margin: 22px auto 36px; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 40px; border: 1px solid var(--line-2); text-decoration: none; transition: background .3s ease, color .3s ease, border-color .3s ease; }
+  .pill:hover { background: var(--text); color: var(--ink); border-color: var(--text); }
+  .contact-links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 32px; color: var(--muted); }
+  .contact-links a:hover { color: var(--text); }
+  .site-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 26px var(--pad); border-top: 1px solid var(--line); color: var(--muted); }
+  .site-foot a { text-decoration: none; }
+  .site-foot a:hover { color: var(--text); }
+
+  .copy-toast {
+    position: fixed; left: 50%; bottom: 26px; z-index: 300; transform: translate(-50%, 16px); display: flex; gap: 14px; align-items: center;
+    padding: 12px 16px 12px 18px; border-radius: 40px; background: var(--text); color: var(--ink); font-size: 14px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .4s var(--ease); max-width: calc(100vw - 32px);
+  }
+  .copy-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .copy-toast a { font-family: "DM Mono", monospace; font-size: 12px; opacity: .7; white-space: nowrap; }
+
+  /* ---- Entrances ---- */
+  .load-fade { opacity: 0; transform: translateY(18px); animation: fade-up 1s var(--ease) forwards; }
+  @keyframes fade-up { to { opacity: 1; transform: none; } }
+  .rise { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .rise.in { opacity: 1; transform: none; }
+  .intro-on .rise.in { opacity: 0; }
+
+  /* ===================================================================
+     Project pages
+     =================================================================== */
+  .proj { position: fixed; inset: 0; z-index: 80; background: var(--ink); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
+  .proj.open { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+  .proj-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 var(--pad); mix-blend-mode: difference; color: #fff; height: 0; overflow: visible; }
+  .proj-bar > * { transform: translateY(18px); }
+  .back { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
+  .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .p-hero { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; display: flex; flex-direction: column; padding: 64px var(--pad) clamp(20px, 3vw, 60px); }
+  .p-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.06 - var(--hp, 0) * .06)); }
+  .p-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,15,13,.35) 0%, rgba(17,15,13,.15) 40%, rgba(17,15,13,.85) 100%); }
+  .p-hero .mid { position: relative; z-index: 2; margin: auto; text-align: center; width: min(max(520px, 28vw), 84vw); padding: 24px 0; }
+  .p-hero .mid .tag { display: inline-block; padding: 5px 11px; border-radius: 40px; background: rgba(17,15,13,.6); margin-bottom: 14px; }
+  .p-hero .mid p { font-size: clamp(15px, .9vw, 28px); line-height: 1.5; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+  .p-hero h1 { position: relative; z-index: 2; font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.045em; line-height: .9; font-size: clamp(40px, min(9vw, 15vh), 330px); max-width: 14ch; }
+  .p-hero .hcap { position: absolute; z-index: 2; right: var(--pad); bottom: clamp(24px, 3.2vw, 64px); max-width: 30ch; text-align: right; color: rgba(239,231,218,.7); }
+  .p-body { padding: 0 var(--pad); }
+  .p-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 80px); padding: clamp(56px, 7vw, 110px) 0; border-bottom: 1px solid var(--line); }
+  .p-row > .mono { color: var(--muted); }
+  .p-about { font-size: clamp(19px, 1.3vw, 40px); line-height: 1.5; max-width: 40ch; }
+  .p-table { margin-top: 36px; border-top: 1px solid var(--line); }
+  .p-table div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .p-table dt { color: var(--muted); font-family: "DM Mono", monospace; font-size: clamp(13px, .68vw, 20px); }
+  .p-table dd { text-align: right; }
+  .p-high { list-style: none; border-top: 1px solid var(--line); }
+  .p-high li { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1vw, 30px); }
+  .p-high li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-top: .65em; }
+  .p-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; padding: clamp(56px, 7vw, 110px) 0; border-bottom: 1px solid var(--line); }
+  .p-split figure { position: sticky; top: 72px; }
+  .shot { background: var(--ink-2); border-radius: 3px; overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  figure figcaption { font-family: "DM Mono", monospace; font-size: clamp(12.5px, .65vw, 20px); color: var(--muted); margin-top: 10px; line-height: 1.45; }
+  .p-gal { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px) 16px; padding: clamp(56px, 7vw, 110px) 0; border-bottom: 1px solid var(--line); align-items: end; }
+  .p-gal figure.wide { grid-column: 1 / -1; }
+  .p-gal figure.wide .shot { max-width: min(100%, var(--mw, 100%)); margin: 0 auto; }
+  .p-gal figure.wide figcaption { text-align: center; }
+  .p-gal figure.pair .shot { max-height: 70vh; margin: 0 auto; width: min(100%, calc(70vh * var(--r, 1.33))); }
+  .p-more { padding: clamp(56px, 7vw, 110px) 0 clamp(56px, 7vw, 100px); }
+  .p-more h2 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; font-size: clamp(40px, 5vw, 180px); line-height: .95; margin-bottom: 28px; }
+  .p-more .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  /* ---- Responsive ---- */
+  /* tablets: not enough room beside the frame, so year and category drop below it */
+  @media (max-width: 1180px) {
+    .w-full .side { top: auto; bottom: 26px; transform: none; font-size: 20px; }
+  }
+  /* very wide screens: four columns */
+  @media (min-width: 2200px) {
+    .work[data-view="grid"] .work-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 90px 8px; }
+  }
+  /* phones held sideways and other short screens */
+  @media (max-height: 520px) and (orientation: landscape) {
+    .hero-name { flex-direction: row !important; gap: .24em !important; font-size: min(11.4vw, 24vh) !important; padding-bottom: 14vh; }
+    .hero-line { top: calc(46% + 13vh) !important; font-size: 13px; width: min(560px, 66vw); }
+    .hero-foot { display: none; }
+    .p-hero { padding-top: 52px; padding-bottom: 16px; min-height: 0; }
+    .p-hero h1 { font-size: min(7vw, 15vh); }
+    .p-hero .mid { padding: 8px 0; }
+    .p-hero .mid .tag { margin-bottom: 6px; }
+    .p-hero .mid p { font-size: 13px; }
+    .p-hero .hcap { display: none; }
+    .w-full { height: 100svh; min-height: 0; --fw: min(52vw, 60vh); }
+    .w-full .side { top: 47%; bottom: auto; transform: translateY(-50%); font-size: 18px; }
+  }
+  @media (max-width: 900px) {
+    .site-head { grid-template-columns: 1fr auto; }
+    .site-head nav { display: none; }
+    .work[data-view="grid"] .work-list { grid-template-columns: 1fr 1fr; gap: 48px 6px; }
+    .views { padding-right: 0; gap: 28px; }
+    .views button { font-size: 22px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-side { position: static; order: -1; }
+    .portrait { max-height: 62vh; margin: 0 auto; }
+    .caps { grid-template-columns: 1fr 1fr; }
+    .exp-row { grid-template-columns: 1fr; gap: 4px; }
+    .exp-row .org { text-align: left; }
+    .p-row, .p-split { grid-template-columns: 1fr; }
+    .p-split figure { position: static; }
+    .p-gal { grid-template-columns: 1fr; }
+    .p-more .list { grid-template-columns: 1fr; }
+    .w-full { --fw: min(80vw, 62vh); }
+    .hero-name { flex-direction: column; gap: 0; line-height: .92; font-size: clamp(64px, 19vw, 150px); }
+    .w-full .cap { white-space: normal; width: 86vw; }
+    .p-hero h1 { font-size: clamp(40px, min(12vw, 13vh), 96px); }
+    .hero-line { top: calc(46% + 23vw); }
+  }
+  @media (max-width: 560px) {
+    .caps { grid-template-columns: 1fr; }
+    .views button { font-size: 18px; }
+    .work[data-view="grid"] .work-list { grid-template-columns: 1fr; }
+    .p-hero .hcap { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .grain { animation: none; }
+    .load-fade, .rise { opacity: 1; transform: none; animation: none; transition: none; }
+    .reveal-text .w { color: var(--text); transition: none; }
+    .ch { animation: none; transform: none; }
+    .orb-fly { opacity: 1; transform: none; }
+    .orbits-on .orb-fly { transition: none; }
+  }
+
+  /* =====================================================================
+     LOADER — dark studio; the lamp light follows the bar (--lp: 0 → 1)
+     ===================================================================== */
+  html.intro-on, html.intro-on body { overflow: hidden; }
+  .intro-on .load-fade, .intro-on .ch { animation-play-state: paused; }
+  .intro-on .rise.in { opacity: 0; }
+  .bg-photo { background-position: center 48%; }
+
+  .intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #050506; color: #f5f5f0; --lp: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1); }
+  .intro.leaving { opacity: 0; pointer-events: none; }
+  .intro-box { position: absolute; left: var(--ix, 0px); top: var(--iy, 0px); width: var(--iw, 100vw); height: var(--ih, 100vh); transform: scale(1.08); }
+  .intro-box img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-select: none; user-select: none; }
+  /* Every layer below is drawn once; the loader only fades them, which stays smooth on any screen */
+  .intro-dark { filter: brightness(.17) saturate(.55) contrast(1.08); opacity: 0; transition: opacity .8s ease; }
+  .intro.ready .intro-dark { opacity: 1; }
+  .intro-shade { position: absolute; inset: 0; background: #000; opacity: calc((1 - var(--lp)) * .55); will-change: opacity; }
+  .intro-lit {
+    filter: sepia(.3) saturate(1.3) brightness(1.02) contrast(1.04); will-change: opacity;
+    -webkit-mask-image:
+      radial-gradient(ellipse 9% 5% at 76% 49%, #000 0%, rgba(0,0,0,.5) 50%, transparent 100%),
+      radial-gradient(ellipse 24% 15% at 60% 58%, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+    mask-image:
+      radial-gradient(ellipse 9% 5% at 76% 49%, #000 0%, rgba(0,0,0,.5) 50%, transparent 100%),
+      radial-gradient(ellipse 24% 15% at 60% 58%, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+    opacity: min(1, calc(var(--lp) * 1.6));
+  }
+  /* the wider wash arrives later, so the pool of light looks like it spreads */
+  .intro-lit-wide {
+    -webkit-mask-image: radial-gradient(ellipse 48% 31% at 56% 62%, #000 0%, rgba(0,0,0,.6) 40%, rgba(0,0,0,.18) 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 48% 31% at 56% 62%, #000 0%, rgba(0,0,0,.6) 40%, rgba(0,0,0,.18) 70%, transparent 100%);
+    opacity: calc(var(--lp) * var(--lp));
+  }
+  .intro-bulb {
+    position: absolute; left: 75%; top: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; will-change: opacity;
+    transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: screen; opacity: var(--lp);
+    background: radial-gradient(circle, rgba(255, 196, 120, .5) 0%, rgba(255, 160, 80, .16) 32%, transparent 68%);
+  }
+  .intro-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(0, 0, 0, .55) 100%); }
+
+  .loadbar {
+    position: absolute; left: 50%; top: 50%; width: min(max(440px, 24vw), 72vw); transform: translate(-50%, -50%);
+    font-family: "Inter", sans-serif; font-size: clamp(13px, .7vw, 22px); font-weight: 500; letter-spacing: -.01em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .8); transition: opacity .5s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  .loadbar-row { display: flex; justify-content: space-between; margin-bottom: 9px; }
+  .loadbar-pct { font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+  .loadbar-line { height: 1px; background: rgba(245, 245, 240, .22); overflow: hidden; }
+  .loadbar-line i { display: block; height: 100%; background: #f5f5f0; transform-origin: left; transform: scaleX(var(--lp)); }
+  .intro.done .loadbar { opacity: 0; transform: translate(-50%, calc(-50% - 10px)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro, .loadbar, .intro-dark { transition-duration: .3s; }
+  }
+
+  /* =====================================================================
+     SKETCH DETAILS — handwriting, pen ovals, pencil frames, notes & tape.
+     Every line runs through #rough, which wobbles it like a real pen.
+     ===================================================================== */
+  body { overflow-x: clip; }   /* tape and notes may hang off an edge, but never make the page scroll sideways */
+  /* ---- Handwritten: your name and every project name, in Caveat ---- */
+  /* Name: Archie above Ballinger at every size. --fs sets the size; the tagline follows it. */
+  .hero-stage { --fs: clamp(56px, min(8.6vw, 15.5vh), 320px); }   /* sized by width and height, so wide-but-short screens never crop it */
+  .hero-name { font-family: "Caveat", cursive; font-weight: 700; letter-spacing: 0; line-height: .8; font-size: var(--fs) !important; flex-direction: column !important; gap: 0 !important; }
+  .hero-name .word { padding: .38em .3em .34em; margin: -.38em -.3em -.34em; }
+  .hero-name.landed .word { overflow: visible; }
+  .hero-line { top: calc(46% + var(--fs) * .98) !important; }
+  /* Section headings in the handwriting, each keeping its colour */
+  .sec-title, .works-title, .contact h2, .p-more h2 { font-family: "Caveat", cursive; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .sec-title { font-size: clamp(64px, 10.5vw, 360px); line-height: .85; }
+  .works-title { font-size: clamp(72px, 9.6vw, 330px); line-height: .9; }
+  .works-title sup { font-family: "Inter Tight", sans-serif; font-size: .22em; top: .35em; }
+  .contact h2 { font-size: clamp(32px, max(8.8vw, min(11.2vw, 60px)), 330px); line-height: .95; max-width: none; }
+  .p-more h2 { font-size: clamp(48px, 6vw, 210px); line-height: .9; }
+
+  /* Landing page: handwritten hint with its arrow */
+  .hero-hint {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%) rotate(-2deg); z-index: 5;
+    font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(26px, 1.9vw, 56px); line-height: 1; color: var(--amber);
+    white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  }
+  .hero-hint.drawn { opacity: 1; }
+  .hero-hint .scribble { left: calc(100% + 4px); top: -18px; width: 1.8em; height: 1.6em; stroke-width: 1.6px; }
+  @media (max-width: 900px) { .hero-hint { font-size: 26px; bottom: 50px; } }
+  @media (max-height: 520px) and (orientation: landscape) { .hero-hint { display: none; } }
+
+  .w-title { font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(24px, 1.55vw, 44px); line-height: 1; letter-spacing: 0; margin-top: 10px; }
+  .w-full .cap { font-family: "Caveat", cursive; font-weight: 600; text-transform: none; font-size: clamp(26px, 1.7vw, 48px); }
+  .orb .tip b { font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(24px, 1.4vw, 40px); line-height: 1; margin-bottom: 2px; }
+  .p-hero h1 { font-family: "Caveat", cursive; font-weight: 700; letter-spacing: 0; line-height: .86; font-size: clamp(56px, min(11vw, 18vh), 400px); }
+  @media (max-width: 900px) {
+    .hero-stage { --fs: clamp(56px, min(18vw, 13vh), 150px); }
+    .p-hero h1 { font-size: clamp(52px, min(15vw, 15vh), 120px); }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .hero-stage { --fs: min(9vw, 17vh); }
+    .p-hero h1 { font-size: min(9vw, 19vh); }
+  }
+
+  :root { --pencil: rgba(239, 231, 218, .78); --note: #f3dc5a; }
+  .scribble { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+  .scribble path { vector-effect: non-scaling-stroke; }
+  .scribble { clip-path: inset(-20% 100% -20% -20%); transition: clip-path .35s ease; }
+  .drawn .scribble, .scribble.on { clip-path: inset(-20% -20% -20% -20%); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1); }
+
+  /* ---- Nav: a pen oval draws round each link on hover ---- */
+  .site-head nav a, .site-head .end a { padding: 4px 6px; }
+  .site-head a::after { display: none; }
+  .site-head a .scribble { left: -9px; top: -6px; width: calc(100% + 18px); height: calc(100% + 12px); stroke-width: 1.4px; }
+  .site-head a:hover .scribble, .site-head a:focus-visible .scribble { clip-path: inset(-20% -20% -20% -20%); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1); }
+
+  .work-item { position: relative; }
+
+  /* pencil frame that sketches round the image on hover */
+  .w-frame { overflow: visible; }
+  .w-frame > img { border-radius: 0; }
+  .w-frame .pencil { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); color: var(--pencil); stroke-width: 1.3px; z-index: 2; }
+  @media (hover: hover) and (pointer: fine) {
+    .w-link:hover .w-frame .pencil { clip-path: inset(-20% -20% -20% -20%); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+  }
+  .w-frame .clip { position: absolute; inset: 0; overflow: hidden; display: block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scribble { clip-path: none !important; transition: none !important; }
+    .w-frame .pencil { display: none; }
+  }
+
+  /* ---- About: the headshot starts level with the title and stays alongside About and Capabilities ---- */
+  .about-grid { grid-template-areas: "title side" "main side"; row-gap: 0; }
+  .about-title { grid-area: title; margin-bottom: 40px; }
+  .about-main { grid-area: main; min-width: 0; }
+  .about-side { grid-area: side; align-self: start; position: sticky; top: 90px; }
+  .portrait { margin-left: auto; margin-right: 0; }
+  .about-main .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-areas: "title" "side" "main"; }
+    .about-title { margin-bottom: 28px; }
+    .about-side { position: static; order: 0; margin-bottom: 40px; }
+    .portrait { margin: 0 auto; }
+  }
+  @media (max-width: 560px) { .about-main .caps { grid-template-columns: 1fr; } }
+  @media (min-width: 2200px) { .about-main .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .p-world { padding-top: clamp(56px, 7vw, 110px); border-bottom: 1px solid var(--line); }
+  .p-world .p-gal { border-bottom: 0; padding-top: 32px; }
+  .p-world figure.wide .shot { width: min(100%, calc(82vh * var(--r))); margin: 0 auto; }
+  .p-world figure.wide figcaption { max-width: 60ch; margin-left: auto; margin-right: auto; }
+
+  /* IMPACT: the exhibition photo fills the space beside the Details text */
+  .p-dside { display: flex; flex-direction: column; gap: 22px; align-self: start; position: sticky; top: 72px; }
+  .p-dside .mono { align-self: flex-start; }
+  .p-dside .shot { max-height: 78vh; width: min(100%, calc(78vh * var(--r, .75))); }
+  @media (max-width: 900px) { .p-dside { position: static; } .p-dside .shot { width: 100%; max-height: none; } }
+
+  .hero-name .dot-i { font-weight: 500; }
+
+  /* Ducky: three development images side by side */
+  .p-row3 { padding: clamp(48px, 6vw, 96px) 0; border-bottom: 1px solid var(--line); }
+  .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .row3 figure .shot { width: 100%; max-height: none; }
+  @media (max-width: 900px) { .row3 { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* Images are never cropped: the header shows the whole picture over a blurred copy of itself */
+  .p-hero > img { object-fit: contain; z-index: 1; }
+  .p-hero > img.p-hero-bg { object-fit: cover; z-index: 0; filter: blur(40px) brightness(.55) saturate(1.1); transform: scale(1.15); }
+  .p-hero::after { z-index: 1; }
+  .p-hero .mid, .p-hero h1, .p-hero .hcap { z-index: 2; }
+  .shot img { object-fit: contain; }
+  .p-split figure .shot { margin: 0 auto; }
+
+  /* UVC: how to use, three steps side by side */
+  .p-howto { padding: clamp(56px, 7vw, 110px) 0; border-bottom: 1px solid var(--line); }
+  .howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .howto .shot { background: #f4f4f4; }
+  .howto figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-family: "Inter", sans-serif; font-size: clamp(15px, .9vw, 24px); color: var(--muted); max-width: 34ch; }
+  .howto figcaption b { font-family: "Caveat", cursive; font-weight: 700; font-size: clamp(34px, 2.4vw, 72px); line-height: 1; color: var(--text); }
+  .howto .hs { font-family: "DM Mono", monospace; font-size: 12px; color: var(--amber); }
+  @media (max-width: 760px) { .howto { grid-template-columns: 1fr; gap: 36px; } }
+  /* the step renders are small files: never show them bigger than they really are */
+  .howto figure { display: flex; flex-direction: column; align-items: center; }
+  .howto .shot { width: 100%; max-width: 657px; }
+  .howto figcaption { align-self: center; width: 100%; max-width: 657px; }
+  /* keep the step renders small enough to stay crisp on high-resolution screens */
+  .howto { grid-template-columns: repeat(3, minmax(0, 330px)); justify-content: center; gap: clamp(16px, 2.5vw, 40px); }
+  .howto .shot, .howto figcaption { max-width: 330px; }
+  @media (max-width: 760px) { .howto { grid-template-columns: minmax(0, 330px); } }
+
+  /* Every project image fits inside the screen height, on any screen */
+  .p-body figure .shot { max-width: min(100%, var(--mw, 100000px), calc(86vh * var(--r, 1.33))) !important; margin-left: auto; margin-right: auto; }
+  @media (max-width: 900px) { .p-dside .shot { width: 100%; } }
+  @media (max-width: 680px) { .contact h2 { font-size: 9vw; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<!-- ============ LOADER: the studio in the dark, the lamp brightening as the bar fills ============ -->
+<div class="intro" id="intro" role="progressbar" aria-label="Loading Archie Ballinger's folio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="intro-box">
+    <img class="intro-dark" src="images/studio-backdrop.jpg" alt="">
+    <div class="intro-shade"></div>
+    <img class="intro-lit" src="images/studio-backdrop.jpg" alt="">
+    <img class="intro-lit intro-lit-wide" src="images/studio-backdrop.jpg" alt="">
+    <div class="intro-bulb" aria-hidden="true"></div>
+  </div>
+  <div class="intro-vignette" aria-hidden="true"></div>
+  <div class="loadbar" aria-hidden="true">
+    <div class="loadbar-row"><span>Archie Ballinger</span><span class="loadbar-pct">0%</span></div>
+    <div class="loadbar-line"><i></i></div>
+  </div>
+</div>
+
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="bg-veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head load-fade" style="animation-delay:1.1s">
+  <a class="who" href="#top">Archie Ballinger</a>
+  <nav aria-label="Sections"><a href="#work">Work<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a><a href="#about">About<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a><a href="#contact">Contact<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a></nav>
+  <div class="end"><a href="resume.html">Resume<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a><a href="mailto:archie.bal0019@gmail.com">Email<svg class="scribble " viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14,13 C30,3 92,1 110,12 C124,22 104,38 62,40 C22,42 2,34 6,22 C9,13 26,7 48,6"/></svg></a></div>
+</header>
+
+<main id="top">
+  <div class="hero-track">
+    <div class="hero-stage">
+      <h1 class="hero-name" aria-label="Archie Ballinger"><span class="word" aria-hidden="true"><span class="ch" style="--d:0.05s">A</span><span class="ch" style="--d:0.10s">r</span><span class="ch" style="--d:0.14s">c</span><span class="ch" style="--d:0.18s">h</span><span class="ch dot-i" style="--d:0.23s">i</span><span class="ch" style="--d:0.27s">e</span></span> <span class="word" aria-hidden="true"><span class="ch" style="--d:0.32s">B</span><span class="ch" style="--d:0.36s">a</span><span class="ch" style="--d:0.41s">l</span><span class="ch" style="--d:0.45s">l</span><span class="ch dot-i" style="--d:0.50s">i</span><span class="ch" style="--d:0.55s">n</span><span class="ch" style="--d:0.59s">g</span><span class="ch" style="--d:0.64s">e</span><span class="ch" style="--d:0.68s">r</span></span></h1>
+      <p class="hero-line load-fade" style="animation-delay:.75s">I design objects end to end, working on safety-critical and sustainability problems, from research and electronics to prototypes that actually work.</p>
+      <div class="orb-in"><button class="orb" type="button" data-slot="0" data-open="impact" aria-label="Open Concussion Detection Mouthguard"><span class="orb-fly"><img src="images/mouthguard-card.jpg" alt="The concussion detection mouthguard on an AFL ground, LED strip lit" decoding="async"></span><span class="tip"><b>Concussion Detection Mouthguard</b><span class="mono">2026 · Wearable · Honours</span></span></button><button class="orb" type="button" data-slot="7" data-open="ducky" aria-label="Open Ducky, Backpacking Art Toy"><span class="orb-fly"><img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" decoding="async"></span><span class="tip"><b>Ducky, Backpacking Art Toy</b><span class="mono">2025 · Art Toy</span></span></button><button class="orb" type="button" data-slot="1" data-open="uvc-cleaner" aria-label="Open UVC Tool Cleaner"><span class="orb-fly"><img src="images/uvc-card.jpg" alt="The UVC tool cleaner in use on a clinical bench" decoding="async"></span><span class="tip"><b>UVC Tool Cleaner</b><span class="mono">UV-C · Medical Design</span></span></button><button class="orb" type="button" data-slot="2" data-open="laser-alignment" aria-label="Open Laser Alignment System"><span class="orb-fly"><img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" class="lidar-crop" decoding="async"></span><span class="tip"><b>Laser Alignment System</b><span class="mono">2026 · Freelance · Fixture Design</span></span></button><button class="orb" type="button" data-slot="3" data-open="split-aid" aria-label="Open Split-AID Defibrillator"><span class="orb-fly"><img src="images/splitaid-card.jpg" alt="A responder placing the Split-AID on a collapsed man&#x27;s chest" decoding="async"></span><span class="tip"><b>Split-AID Defibrillator</b><span class="mono">2024 · Medical Design</span></span></button><button class="orb" type="button" data-slot="4" data-open="blender" aria-label="Open Blender Render Studies"><span class="orb-fly"><img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet with textured shell and Mips badge" decoding="async"></span><span class="tip"><b>Blender Render Studies</b><span class="mono">Blender · 3D Visualisation</span></span></button><button class="orb" type="button" data-slot="5" data-open="rooftop-green" aria-label="Open Roof Top Green"><span class="orb-fly"><img src="images/rooftop-card.jpg" alt="Rendered views of the Roof Top Green rooftop garden" decoding="async"></span><span class="tip"><b>Roof Top Green</b><span class="mono">Systems · Sustainable Design</span></span></button><button class="orb" type="button" data-slot="6" data-open="neo-shoreline" aria-label="Open Neo Shoreline"><span class="orb-fly"><img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene" decoding="async"></span><span class="tip"><b>Neo Shoreline</b><span class="mono">2024 · Sustainable Business</span></span></button></div>
+      <span class="hero-hint" data-draw>scroll to see more<svg class="scribble " viewBox="0 0 44 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M2,5 C18,1 33,9 36,32"/><path pathLength="1" d="M27,25 L36,33 L41,22"/></svg></span>
+      <div class="hero-foot mono load-fade" style="animation-delay:1.1s"><span>Industrial designer</span><span>Melbourne, VIC</span></div>
+    </div>
+  </div>
+
+  <section class="block work" id="work" data-view="grid">
+    <div class="works-head">
+      <div>
+        <h2 class="works-title rise">Works<sup>(8)</sup></h2>
+        <p class="works-sub rise">Medical devices, protective wearables, client hardware, a toy and the systems around them. Built, tested and photographed.</p>
+      </div>
+      <div class="views rise" role="group" aria-label="Layout">
+        <button type="button" data-view="grid" aria-pressed="true">Grid <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg></button>
+        <button type="button" data-view="full" aria-pressed="false">Full <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg></button>
+      </div>
+    </div>
+    <div class="filters rise" role="group" aria-label="Filter projects"><button class="chipbtn" type="button" data-filter="all" aria-pressed="true">All</button><button class="chipbtn" type="button" data-filter="medical" aria-pressed="false">Medical</button><button class="chipbtn" type="button" data-filter="wearables" aria-pressed="false">Wearables</button><button class="chipbtn" type="button" data-filter="toys" aria-pressed="false">Toys &amp; characters</button><button class="chipbtn" type="button" data-filter="sustainability" aria-pressed="false">Sustainability</button><button class="chipbtn" type="button" data-filter="3d" aria-pressed="false">3D &amp; rendering</button><button class="chipbtn" type="button" data-filter="client" aria-pressed="false">Client work</button></div>
+    <div class="work-list">
+      <article class="work-item rise" data-tags="wearables medical">
+        <a class="w-link w-grid" href="#impact" data-open="impact">
+          <div class="w-meta">2026 · Wearable · Honours</div>
+          <div class="w-frame"><span class="clip"><img src="images/mouthguard-card.jpg" alt="The concussion detection mouthguard on an AFL ground, LED strip lit" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Concussion Detection Mouthguard</div>
+        </a>
+        <a class="w-link w-full" href="#impact" data-open="impact" aria-label="Concussion Detection Mouthguard">
+          <img src="images/mouthguard-card.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">2026</span><span class="side r">Wearable · Honours</span>
+          <span class="frame"><img src="images/mouthguard-card.jpg" alt="The concussion detection mouthguard on an AFL ground, LED strip lit" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Concussion Detection Mouthguard</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="toys 3d">
+        <a class="w-link w-grid" href="#ducky" data-open="ducky">
+          <div class="w-meta">2025 · Art Toy</div>
+          <div class="w-frame"><span class="clip"><img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Ducky, Backpacking Art Toy</div>
+        </a>
+        <a class="w-link w-full" href="#ducky" data-open="ducky" aria-label="Ducky, Backpacking Art Toy">
+          <img src="images/ducky-finished-model.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">2025</span><span class="side r">Art Toy</span>
+          <span class="frame"><img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Ducky, Backpacking Art Toy</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="medical sustainability">
+        <a class="w-link w-grid" href="#uvc-cleaner" data-open="uvc-cleaner">
+          <div class="w-meta">UV-C · Medical Design</div>
+          <div class="w-frame"><span class="clip"><img src="images/uvc-card.jpg" alt="The UVC tool cleaner in use on a clinical bench" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">UVC Tool Cleaner</div>
+        </a>
+        <a class="w-link w-full" href="#uvc-cleaner" data-open="uvc-cleaner" aria-label="UVC Tool Cleaner">
+          <img src="images/uvc-card.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">UV-C</span><span class="side r">Medical Design</span>
+          <span class="frame"><img src="images/uvc-card.jpg" alt="The UVC tool cleaner in use on a clinical bench" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">UVC Tool Cleaner</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="client">
+        <a class="w-link w-grid" href="#laser-alignment" data-open="laser-alignment">
+          <div class="w-meta">2026 · Freelance · Fixture Design</div>
+          <div class="w-frame"><span class="clip"><img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" class="lidar-crop" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Laser Alignment System</div>
+        </a>
+        <a class="w-link w-full" href="#laser-alignment" data-open="laser-alignment" aria-label="Laser Alignment System">
+          <img src="images/wa-lidar-hero.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">2026</span><span class="side r">Freelance · Fixture Design</span>
+          <span class="frame"><img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" class="lidar-crop" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Laser Alignment System</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="medical">
+        <a class="w-link w-grid" href="#split-aid" data-open="split-aid">
+          <div class="w-meta">2024 · Medical Design</div>
+          <div class="w-frame"><span class="clip"><img src="images/splitaid-card.jpg" alt="A responder placing the Split-AID on a collapsed man&#x27;s chest" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Split-AID Defibrillator</div>
+        </a>
+        <a class="w-link w-full" href="#split-aid" data-open="split-aid" aria-label="Split-AID Defibrillator">
+          <img src="images/splitaid-card.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">2024</span><span class="side r">Medical Design</span>
+          <span class="frame"><img src="images/splitaid-card.jpg" alt="A responder placing the Split-AID on a collapsed man&#x27;s chest" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Split-AID Defibrillator</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="3d">
+        <a class="w-link w-grid" href="#blender" data-open="blender">
+          <div class="w-meta">Blender · 3D Visualisation</div>
+          <div class="w-frame"><span class="clip"><img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet with textured shell and Mips badge" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Blender Render Studies</div>
+        </a>
+        <a class="w-link w-full" href="#blender" data-open="blender" aria-label="Blender Render Studies">
+          <img src="images/blender-helmet-hero.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">Blender</span><span class="side r">3D Visualisation</span>
+          <span class="frame"><img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet with textured shell and Mips badge" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Blender Render Studies</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="sustainability">
+        <a class="w-link w-grid" href="#rooftop-green" data-open="rooftop-green">
+          <div class="w-meta">Systems · Sustainable Design</div>
+          <div class="w-frame"><span class="clip"><img src="images/rooftop-card.jpg" alt="Rendered views of the Roof Top Green rooftop garden" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Roof Top Green</div>
+        </a>
+        <a class="w-link w-full" href="#rooftop-green" data-open="rooftop-green" aria-label="Roof Top Green">
+          <img src="images/rooftop-card.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">Systems</span><span class="side r">Sustainable Design</span>
+          <span class="frame"><img src="images/rooftop-card.jpg" alt="Rendered views of the Roof Top Green rooftop garden" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Roof Top Green</span>
+        </a>
+      </article>
+      <article class="work-item rise" data-tags="sustainability">
+        <a class="w-link w-grid" href="#neo-shoreline" data-open="neo-shoreline">
+          <div class="w-meta">2024 · Sustainable Business</div>
+          <div class="w-frame"><span class="clip"><img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene" loading="lazy" decoding="async"></span><svg class="scribble pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1,2 L99,1 L98.6,99 L1.4,98.4 Z"/><path pathLength="1" d="M0,1.2 L98,2.6 L99.6,98 L0.4,99.6 L0.2,3"/></svg></div>
+          <div class="w-title">Neo Shoreline</div>
+        </a>
+        <a class="w-link w-full" href="#neo-shoreline" data-open="neo-shoreline" aria-label="Neo Shoreline">
+          <img src="images/neobean-hero.jpg" alt="" class="blur" loading="lazy" decoding="async">
+          <span class="side l">2024</span><span class="side r">Sustainable Business</span>
+          <span class="frame"><img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+          <span class="cap">Neo Shoreline</span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="about-grid">
+      <h2 class="sec-title about-title rise">About</h2>
+      <div class="about-main">
+        <p class="reveal-text">Hi, I&#x27;m Archie Ballinger, an industrial designer in Melbourne. I design objects end to end: research, CAD, electronics, interface, and a prototype that actually works. My practice sits across protective and detective wearables, medical and emergency devices, sustainability and systems design, and character and collectible objects.</p>
+        <div class="facts mono rise">
+          <span>Industrial Design Honours, RMIT</span>
+          <span>Freelancing through Ballinger Technology</span>
+          <span>Based in Melbourne, VIC</span>
+        </div>
+        <div class="stats rise">
+          <div class="stat"><b>7</b><span class="mono">years as a surf lifesaver &amp; squad coach</span></div>
+          <div class="stat"><b>2</b><span class="mono">police clients, Victoria and WA</span></div>
+          <div class="stat"><b>8</b><span class="mono">projects in this folio</span></div>
+        </div>
+        <h2 class="sec-title rise" style="margin-top:clamp(80px,9vw,170px)">Capabilities</h2>
+        <div class="caps"><div class="cap-card rise"><div><div class="k mono">Research</div><h3>Finding the real problem</h3></div><div class="chips"><span class="chip">User research</span><span class="chip">Systems &amp; service design</span></div></div><div class="cap-card rise"><div><div class="k mono">Form</div><h3>Sketch to finished surface</h3></div><div class="chips"><span class="chip">Sketching</span><span class="chip">CAD</span><span class="chip">Rendering</span><span class="chip">CMF</span></div></div><div class="cap-card rise"><div><div class="k mono">Making</div><h3>Prototypes that actually work</h3></div><div class="chips"><span class="chip">3D printing</span><span class="chip">Model-making &amp; finishing</span><span class="chip">Prototyping</span></div></div><div class="cap-card rise"><div><div class="k mono">Electronics &amp; interface</div><h3>Boards, firmware and screens</h3></div><div class="chips"><span class="chip">PCB design &amp; build</span><span class="chip">UX &amp; UI design</span></div></div></div>
+      </div>
+      <div class="about-side rise"><div class="portrait"><img src="images/portrait.jpg" alt="Archie Ballinger, industrial designer" loading="lazy" decoding="async"></div></div>
+    </div>
+
+    <h2 class="sec-title rise" style="margin-top:clamp(96px,12vw,170px)">Experience</h2>
+    <div class="exp"><div class="exp-row rise"><span class="yr mono">2026 – Now</span><h3>Freelance Industrial Designer</h3><span class="org mono">Victoria Police · Ballinger Technology</span></div><div class="exp-row rise"><span class="yr mono">2026 – Now</span><h3>Freelance Industrial Designer</h3><span class="org mono">WA Police · Ballinger Technology</span></div><div class="exp-row rise"><span class="yr mono">2022 – 2026</span><h3>B. Industrial Design (Honours)</h3><span class="org mono">RMIT · Advanced Manufacturing</span></div><div class="exp-row rise"><span class="yr mono">2022 – 2024</span><h3>Studio Technician</h3><span class="org mono">RMIT</span></div><div class="exp-row rise"><span class="yr mono">2015 – Now</span><h3>Squad Coach &amp; Surf Lifesaver</h3><span class="org mono">Working under pressure</span></div></div>
+    <div class="rise" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill" href="Archie-Ballinger-Resume-2026.pdf" download>Download CV</a><a class="pill" href="resume.html">View resume</a></div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <span class="mono rise" style="color:var(--muted)">Contact</span>
+    <h2 class="rise"><span style="white-space:nowrap">Looking for a designer?</span> <span style="white-space:nowrap">Let’s talk.</span></h2>
+    <a class="pill rise" href="mailto:archie.bal0019@gmail.com">archie.bal0019@gmail.com</a>
+    <div class="contact-links mono rise">
+      <a href="tel:0478717063">0478 717 063</a>
+      <a href="https://www.linkedin.com/in/archie-ballinger-32a596300/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.html">Resume</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot mono">
+  <span>© 2026 Archie Ballinger · Melbourne, VIC</span>
+  <span style="display:flex;gap:22px"><a href="https://www.linkedin.com/in/archie-ballinger-32a596300/" target="_blank" rel="noopener">LinkedIn</a><a href="resume.html">Resume</a><a href="mailto:archie.bal0019@gmail.com">Email</a></span>
+</footer>
+
+<div class="proj" id="impact" role="dialog" aria-modal="true" aria-label="Concussion Detection Mouthguard" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">Project 01 · Protective Wearable</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/mouthguard-hero.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/mouthguard-hero.jpg" alt="The concussion detection mouthguard on the turf of an AFL stadium, its internal LED strip lit red" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">2026 · Wearable · Honours</span><p>An IMU reads abnormal force; a red and blue LED flashes on the field while Bluetooth alerts the bench in real time, so subtle, dangerous hits are no longer missed.</p></div>
+    <h1>Concussion Detection Mouthguard</h1>
+    <span class="hcap mono">The guard in context: the LED strip visible through the shell, lit on impact</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <div class="p-dside" style="--r:0.7500"><span class="mono">Details</span><figure class="rise"><div class="shot" style="aspect-ratio:1500/2000"><img src="images/impact-exhibition-stand.jpg" alt="The IMPACT stand at the RMIT graduate exhibition: poster, live dashboard and the working mouthguard lit blue" loading="lazy" decoding="async"></div><figcaption>Exhibited at the RMIT Industrial Design graduate exhibition, 2026: poster, live dashboard and the working prototype</figcaption></figure></div>
+      <div><p class="p-about">A Design Honours project tackling concussions missed on the AFL field, where fewer than 5% of players wear helmets and sideline checks often miss subtle or delayed symptoms. I researched existing sensor mouthguards and biosensors, spoke with AFL medical staff, and tested materials, sensors and layouts to land on a mouthguard that combines impact sensors, LEDs and Bluetooth for instant visual alerts to players and off-ground staff, backed by a real-time dashboard for medical decision-making.</p><dl class="p-table"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Sole designer</dd></div><div><dt>Tools</dt><dd>CAD, IMU/BLE</dd></div><div><dt>Type</dt><dd>Honours project</dd></div><div><dt>Recognition</dt><dd>RMIT Activator FounderHUB Incubator, 2026</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:0.9391"><div class="shot" style="aspect-ratio:1125/1198;width:min(100%, calc(80vh * 1125 / 1198))"><img src="images/mouthguard-prototype-lit.jpg" alt="The working mouthguard prototype, LED strip lit red and blue through the clear shell" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Grounded in AFL concussion data &amp; medical-staff interviews</li><li>Impact sensor + LED + Bluetooth alert system</li><li>Real-time dashboard for off-ground medical response</li><li>Fits existing AFL gameplay without changing how players move</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">User research</span><span class="chip">Benchmarking</span><span class="chip">CAD</span><span class="chip">IMU / BLE electronics</span><span class="chip">CMF</span><span class="chip">Prototyping</span><span class="chip">UX design</span><span class="chip">UI design</span><span class="chip">Real-time interfacing</span><span class="chip">PCB manufacturing</span><span class="chip">PCB loading</span><span class="chip">Soldering/wiring</span><span class="chip">Firmware / Arduino</span><span class="chip">Circuit testing</span><span class="chip">Data visualisation</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="pair rise" style="--r:0.8013;"><div class="shot" style="aspect-ratio:895/1117"><img src="images/mouthguard-gameplay.jpg" alt="Two AFL players colliding in a contest" loading="lazy" decoding="async"></div><figcaption>The game: contact is constant, and most of it is never assessed</figcaption></figure><figure class="pair rise" style="--r:0.8034;"><div class="shot" style="aspect-ratio:617/768"><img src="images/mouthguard-assisted-off.jpg" alt="An AFL player being helped from the ground, the mouthguard lit red and blue" loading="lazy" decoding="async"></div><figcaption>After an alert: the guard flags the hit before anyone on the bench sees it</figcaption></figure><figure class="pair rise" style="--r:1.9246;"><div class="shot" style="aspect-ratio:2400/1247"><img src="images/mouthguard-dashboard-map.png" alt="Dashboard impact map: player positions on the ground with per-player g-force and rotation readings" loading="lazy" decoding="async"></div><figcaption>Companion dashboard: live impact map for bench medical staff</figcaption></figure><figure class="pair rise" style="--r:1.9262;"><div class="shot" style="aspect-ratio:2400/1246"><img src="images/mouthguard-dashboard-alerts.png" alt="Dashboard with incident alerts stacked for three flagged players" loading="lazy" decoding="async"></div><figcaption>Dashboard: impact-force and rotation history, player by player</figcaption></figure><figure class="wide rise" style="--r:1.9624;--mw:1846px;"><div class="shot" style="aspect-ratio:2400/1223"><img src="images/mouthguard-dashboard-highrisk.png" alt="Dashboard high-risk alert modal for player 31: 72g left side rotation, recommending a SCAT5 assessment" loading="lazy" decoding="async"></div><figcaption>High-risk alert: impact history and the recommended action, with a one-tap send-off</figcaption></figure><figure class="pair rise" style="--r:1.1054;"><div class="shot" style="aspect-ratio:1143/1034"><img src="images/mouthguard-sensor-board.jpg" alt="The assembled LED strip and Seeed Xiao BLE module wired and running" loading="lazy" decoding="async"></div><figcaption>Assembled board: LED strip and BLE module, tested live</figcaption></figure><figure class="pair rise" style="--r:1.3954;"><div class="shot" style="aspect-ratio:914/655"><img src="images/mouthguard-pcb-module.png" alt="PCB layout of the BLE module carrier board showing pads, vias and net labels" loading="lazy" decoding="async"></div><figcaption>Custom PCB: module carrier, designed and machine-loaded</figcaption></figure><figure class="wide rise" style="--r:2.7064;--mw:978px;"><div class="shot" style="aspect-ratio:1272/470"><img src="images/mouthguard-pcb-ledstrip.png" alt="PCB layout of the LED strip: seven LEDs in series with driver transistor and passives" loading="lazy" decoding="async"></div><figcaption>LED strip layout: seven addressable LEDs, driver and passives on a 40 mm flex</figcaption></figure></section>
+    <section class="p-world"><h2 class="sec-title rise">Out in the world</h2><div class="p-gal"><figure class="pair rise" style="--r:0.7500;--mw:1500px"><div class="shot" style="aspect-ratio:1500/2000"><img src="images/impact-prototype-table.jpg" alt="Mouthguard prototypes on the exhibition table: flex PCBs, silicone tests, 3D-printed models, the mould and the working guard" loading="lazy" decoding="async"></div><figcaption>The development table: flex PCBs, silicone tests, 3D-printed models and the working guard visitors could pick up</figcaption></figure><figure class="pair rise" style="--r:1.4993;--mw:2000px"><div class="shot" style="aspect-ratio:2000/1334"><img src="images/impact-pitch-night.jpg" alt="Archie pitching IMPACT on stage at FounderHUB Pitch Night" loading="lazy" decoding="async"></div><figcaption>Pitching IMPACT at RMIT Activator FounderHUB Pitch Night, 21 October 2026</figcaption></figure><figure class="pair rise" style="--r:1.4993;--mw:2000px"><div class="shot" style="aspect-ratio:2000/1334"><img src="images/impact-pitch-networking.jpg" alt="Archie talking through IMPACT with guests after the pitches" loading="lazy" decoding="async"></div><figcaption>Talking through IMPACT with guests after the pitches</figcaption></figure><figure class="pair rise" style="--r:1.4993;--mw:2000px"><div class="shot" style="aspect-ratio:2000/1334"><img src="images/impact-founderhub-cohort.jpg" alt="The FounderHUB Incubator 2026 cohort holding their certificates of completion" loading="lazy" decoding="async"></div><figcaption>The RMIT Activator FounderHUB Incubator 2026 cohort</figcaption></figure></div></section>
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#ducky" data-open="ducky">
+            <div class="w-meta mono"><span>2025 · Art Toy</span></div>
+            <div class="w-frame"><img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Ducky, Backpacking Art Toy</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#uvc-cleaner" data-open="uvc-cleaner">
+            <div class="w-meta mono"><span>UV-C · Medical Design</span></div>
+            <div class="w-frame"><img src="images/uvc-card.jpg" alt="The UVC tool cleaner in use on a clinical bench" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>UVC Tool Cleaner</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#laser-alignment" data-open="laser-alignment">
+            <div class="w-meta mono"><span>2026 · Freelance · Fixture Design</span></div>
+            <div class="w-frame"><img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" class="lidar-crop" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Laser Alignment System</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="ducky" role="dialog" aria-modal="true" aria-label="Ducky" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">Project 03 · Art Toy</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/ducky-finished-model.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">2025 · Art Toy</span><p>A 30 cm collectible backpacker bird, sketched then sculpted in ZBrush, 3D-printed and hand-finished, built to remind students to dream beyond the everyday.</p></div>
+    <h1>Ducky</h1>
+    <span class="hcap mono">The finished 30 cm model, hand-painted and photographed on location</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <div class="p-dside" style="--r:0.5887"><span class="mono">Details</span><figure class="rise"><div class="shot" style="aspect-ratio:730/1240"><img src="images/ducky-exhibition.jpg" alt="Ducky on display at the RMIT exhibition, beside its poster on a plywood stand" loading="lazy" decoding="async"></div><figcaption>On display at RMIT: the finished model in front of its poster, Design Studio: Technology | Arte Toys</figcaption></figure></div>
+      <div><p class="p-about">A character-design and making project: a 30 cm collectible backpacker bird. The work ran from audience insight and sketching through Blender and ZBrush sculpting, multi-part 3D printing, and a full hand-finishing process, adapting when the airbrush failed mid-way.</p><dl class="p-table"><div><dt>Role</dt><dd>Concept → finish</dd></div><div><dt>Tools</dt><dd>Sketch, ZBrush, 3D print</dd></div><div><dt>Size</dt><dd>30 cm · multi-part</dd></div><div><dt>Year</dt><dd>2025</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:1.6798"><div class="shot" style="aspect-ratio:850/506;width:min(100%, calc(80vh * 850 / 506))"><img src="images/ducky-concept-painting.jpg" alt="Painted concept illustration of Ducky walking with a pack" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Sketch → Blender → ZBrush → 3D print → finish</li><li>30 cm multi-part buildable model</li><li>Hand-painted final prototype</li><li>Delivered with a display box &amp; tech pack</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">Sketching</span><span class="chip">Blender/ZBrush</span><span class="chip">3D printing</span><span class="chip">Model-making</span><span class="chip">Hand-finishing</span><span class="chip">CMF</span><span class="chip">Character design</span><span class="chip">Sculpting</span><span class="chip">Sewing &amp; soft goods</span><span class="chip">Painting &amp; finishing</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="wide rise" style="--r:1.7352;--mw:1370px;"><div class="shot" style="aspect-ratio:1782/1027"><img src="images/ducky-character-sketches.png" alt="Character development sheet: duck poses, outfits, packs and face studies" loading="lazy" decoding="async"></div><figcaption>Character development sheet: poses, outfits, packs and face studies</figcaption></figure><figure class="pair rise" style="--r:0.9536;"><div class="shot" style="aspect-ratio:657/689"><img src="images/ducky-zbrush-sculpt.jpg" alt="Ducky sculpted in ZBrush, grey clay render" loading="lazy" decoding="async"></div><figcaption>ZBrush and Blender sculpt</figcaption></figure><figure class="pair rise" style="--r:0.8763;"><div class="shot" style="aspect-ratio:517/590"><img src="images/ducky-printed-parts.jpg" alt="3D-printed parts packed in foam inside a plywood crate" loading="lazy" decoding="async"></div><figcaption>3D-printed parts, boxed for finishing</figcaption></figure></section>
+    <section class="p-row3"><div class="row3"><figure class="pair rise" style="--r:1.2533;--mw:1603px"><div class="shot" style="aspect-ratio:1603/1279"><img src="images/ducky-line-poses.png" alt="Line drawings of Ducky in five poses: bucket hat, coat, boots and backpack" loading="lazy" decoding="async"></div><figcaption>Pose studies: the character drawn in line across standing, walking and leaning poses</figcaption></figure><figure class="pair rise" style="--r:1.6075;--mw:2056px"><div class="shot" style="aspect-ratio:2056/1279"><img src="images/ducky-painted-concepts.jpg" alt="Four painted concepts of Ducky in white and orange, walking and hiking" loading="lazy" decoding="async"></div><figcaption>Painted concepts: colour, light and attitude before sculpting</figcaption></figure><figure class="pair rise" style="--r:1.3508;--mw:1756px"><div class="shot" style="aspect-ratio:1756/1300"><img src="images/ducky-sculpt-details.jpg" alt="Close-ups of the Ducky sculpt: head and hat, coat pocket, boots and backpack straps" loading="lazy" decoding="async"></div><figcaption>Sculpt details: hat, pocket, boots and pack, refined for printing</figcaption></figure></div></section>
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#uvc-cleaner" data-open="uvc-cleaner">
+            <div class="w-meta mono"><span>UV-C · Medical Design</span></div>
+            <div class="w-frame"><img src="images/uvc-card.jpg" alt="The UVC tool cleaner in use on a clinical bench" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>UVC Tool Cleaner</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#laser-alignment" data-open="laser-alignment">
+            <div class="w-meta mono"><span>2026 · Freelance · Fixture Design</span></div>
+            <div class="w-frame"><img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" class="lidar-crop" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Laser Alignment System</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#split-aid" data-open="split-aid">
+            <div class="w-meta mono"><span>2024 · Medical Design</span></div>
+            <div class="w-frame"><img src="images/splitaid-card.jpg" alt="A responder placing the Split-AID on a collapsed man&#x27;s chest" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Split-AID Defibrillator</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="uvc-cleaner" role="dialog" aria-modal="true" aria-label="UVC Tool Cleaner" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">Project 02 · Medical Design</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/uvc-exploded-view.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/uvc-exploded-view.jpg" alt="Exploded view of the UVC tool cleaner: lid, UV-C chamber, body and recycled-plastic shell panels" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">UV-C · Medical Design</span><p>Push, twist, timer: no buttons, one screen. Tools that get thrown away today are disinfected in seconds and used again: less waste, lower cost, safe reuse.</p></div>
+    <h1>UVC Tool Cleaner</h1>
+    <span class="hcap mono">Exploded view: lid assembly, UV-C chamber, body and recycled-plastic shell panels</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <div class="p-dside" style="--r:1.4514"><span class="mono">Details</span><figure class="rise"><div class="shot" style="aspect-ratio:1225/844"><img src="images/uvc-sketches.jpg" alt="Hand sketches exploring the UVC cleaner: stacked upper and lower sections, a side-handle lid and a front-loading box" loading="lazy" decoding="async"></div><figcaption>Early sketches: stacked sections, lid handles and box forms explored before the final cylinder</figcaption></figure></div>
+      <div><p class="p-about">A product, service and systems brief reimagining how hospitals handle single-use tools. The project paired sustainability research with a simple push-twist-timer interaction, and was reviewed by an NHS doctor who confirmed its clinical value.</p><dl class="p-table"><div><dt>Source</dt><dd>UV-C LED</dd></div><div><dt>Wavelength</dt><dd>265–280 nm</dd></div><div><dt>Cycle</dt><dd>60–180 s</dd></div><div><dt>Disinfection</dt><dd>≥ 99.9%</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:0.7087"><div class="shot" style="aspect-ratio:1864/2630;width:min(100%, calc(80vh * 1864 / 2630))"><img src="images/uvc-in-use-bench.jpg" alt="The UVC tool cleaner in use on a clinical bench, lid raised with the UV-C cycle running" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Chemical-free UV-C disinfection ≥ 99.9%</li><li>Push · twist · timer, no buttons</li><li>Endorsed by an NHS doctor</li><li>Open-source, serviceable design</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">User research</span><span class="chip">CAD</span><span class="chip">Open-source design</span><span class="chip">Sustainability</span><span class="chip">Ergonomics</span><span class="chip">Systems thinking</span><span class="chip">UVC engineering</span><span class="chip">Fusion 360</span><span class="chip">KeyShot</span><span class="chip">Service design</span><span class="chip">Design for manufacture</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="wide rise" style="--r:1.5000;--mw:740px;"><div class="shot" style="aspect-ratio:1800/1200"><img src="images/uvc-surgical-tools.jpg" alt="Stainless surgical instruments laid out on a blue drape with gloved hands" loading="lazy" decoding="async"></div><figcaption>The instruments the system returns to service</figcaption></figure><figure class="pair rise" style="--r:1.0000;"><div class="shot" style="aspect-ratio:657/657"><img src="images/uvc-push-twist.jpg" alt="The closed unit, with an arrow showing the lid twisting to start a cycle" loading="lazy" decoding="async"></div><figcaption>Push and twist: the lid is the only control</figcaption></figure><figure class="pair rise" style="--r:0.7096;"><div class="shot" style="aspect-ratio:1400/1973"><img src="images/uvc-clinical-waste.jpg" alt="A red clinical waste bag filled with used syringes, gauze and gloves" loading="lazy" decoding="async"></div><figcaption>The problem: single-use instruments bound for clinical waste</figcaption></figure></section>
+    <section class="p-howto"><h2 class="sec-title rise">How to use</h2><div class="howto"><figure class="rise" style="--r:1"><div class="shot" style="aspect-ratio:1/1"><img src="images/uvc-step-push.jpg" alt="Push step: the UVC cleaner render" loading="lazy" decoding="async"></div><figcaption><span class="hs">1</span><b>Push</b><span>With all instruments in place in the Teflon holding tray, push the lid down.</span></figcaption></figure><figure class="rise" style="--r:1"><div class="shot" style="aspect-ratio:1/1"><img src="images/uvc-step-twist.jpg" alt="Twist step: the UVC cleaner render" loading="lazy" decoding="async"></div><figcaption><span class="hs">2</span><b>Twist</b><span>With the lid pushed down, twist it to make sure it is sealed correctly.</span></figcaption></figure><figure class="rise" style="--r:1"><div class="shot" style="aspect-ratio:1/1"><img src="images/uvc-step-timer.jpg" alt="Timer step: the UVC cleaner render" loading="lazy" decoding="async"></div><figcaption><span class="hs">3</span><b>Timer</b><span>Once the lid is sealed, UV-C cleaning starts and the screen shows the time remaining.</span></figcaption></figure></div></section>
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#laser-alignment" data-open="laser-alignment">
+            <div class="w-meta mono"><span>2026 · Freelance · Fixture Design</span></div>
+            <div class="w-frame"><img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" class="lidar-crop" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Laser Alignment System</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#split-aid" data-open="split-aid">
+            <div class="w-meta mono"><span>2024 · Medical Design</span></div>
+            <div class="w-frame"><img src="images/splitaid-card.jpg" alt="A responder placing the Split-AID on a collapsed man&#x27;s chest" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Split-AID Defibrillator</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#blender" data-open="blender">
+            <div class="w-meta mono"><span>Blender · 3D Visualisation</span></div>
+            <div class="w-frame"><img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet with textured shell and Mips badge" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Blender Render Studies</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="laser-alignment" role="dialog" aria-modal="true" aria-label="Laser Alignment System" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">Freelance · Fixture Design</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/wa-lidar-hero.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/wa-lidar-hero.jpg" alt="The LIDAR unit in its cradle with the CNC aluminium plate against its lenses, seen from above" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">2026 · Freelance · Fixture Design</span><p>A 3D-printed cradle and CNC-machined aluminium plate that locate a handheld LIDAR unit for laser alignment, made for WA Police.</p></div>
+    <h1>Laser Alignment System</h1>
+    <span class="hcap mono">The LIDAR unit in its 3D-printed cradle, with the CNC plate against its lenses</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <span class="mono">Details</span>
+      <div><p class="p-about">A laser alignment system for WA Police LIDAR units. I designed and made two parts of it: the white 3D-printed cradle that holds the handheld unit, and the CNC-machined aluminium plate that sits against the alignment optics, with openings to suit the unit&#x27;s three lenses.</p><dl class="p-table"><div><dt>Client</dt><dd>WA Police</dd></div><div><dt>Discipline</dt><dd>Fixture &amp; mechanical design</dd></div><div><dt>Made</dt><dd>CAD · 3D print · CNC</dd></div><div><dt>Type</dt><dd>Freelance, Ballinger Technologies</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:0.7500"><div class="shot" style="aspect-ratio:1200/1600;width:min(100%, calc(80vh * 1200 / 1600))"><img src="images/wa-lidar-front.jpg" alt="The LIDAR unit seated in the white cradle, facing the alignment optics" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Custom cradle shaped to the handheld unit, with clearance for the grip and trigger</li><li>CNC-machined aluminium plate with openings matched to the unit&#x27;s lenses</li><li>Designed, printed and machined end to end</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">CAD</span><span class="chip">3D printing</span><span class="chip">CNC machining</span><span class="chip">Fixture design</span><span class="chip">Design for manufacture</span><span class="chip">Prototyping</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="pair rise" style="--r:0.7500;"><div class="shot" style="aspect-ratio:1200/1600"><img src="images/wa-lidar-plate.jpg" alt="CNC-machined aluminium plate with three-lobe openings" loading="lazy" decoding="async"></div><figcaption>The CNC-machined aluminium plate</figcaption></figure><figure class="pair rise" style="--r:0.7500;"><div class="shot" style="aspect-ratio:1200/1600"><img src="images/wa-lidar-lens.jpg" alt="The LIDAR unit in the cradle, its three lenses facing the camera" loading="lazy" decoding="async"></div><figcaption>The unit in its cradle, lenses facing out</figcaption></figure><figure class="pair rise" style="--r:0.7500;"><div class="shot" style="aspect-ratio:1200/1600"><img src="images/wa-lidar-cradle.jpg" alt="The white cradle on the alignment fixture, aluminium plate behind it" loading="lazy" decoding="async"></div><figcaption>The cradle on the alignment fixture</figcaption></figure><figure class="pair rise" style="--r:0.7500;"><div class="shot" style="aspect-ratio:1200/1600"><img src="images/wa-lidar-above.jpg" alt="Top view of the unit in the cradle, face against the alignment optics" loading="lazy" decoding="async"></div><figcaption>From above: the unit against the alignment optics</figcaption></figure></section>
+    
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#split-aid" data-open="split-aid">
+            <div class="w-meta mono"><span>2024 · Medical Design</span></div>
+            <div class="w-frame"><img src="images/splitaid-card.jpg" alt="A responder placing the Split-AID on a collapsed man&#x27;s chest" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Split-AID Defibrillator</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#blender" data-open="blender">
+            <div class="w-meta mono"><span>Blender · 3D Visualisation</span></div>
+            <div class="w-frame"><img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet with textured shell and Mips badge" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Blender Render Studies</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#rooftop-green" data-open="rooftop-green">
+            <div class="w-meta mono"><span>Systems · Sustainable Design</span></div>
+            <div class="w-frame"><img src="images/rooftop-card.jpg" alt="Rendered views of the Roof Top Green rooftop garden" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Roof Top Green</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="split-aid" role="dialog" aria-modal="true" aria-label="Split-AID Defibrillator" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">04 · Medical Design · Study</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/splitaid-in-use.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/splitaid-in-use.jpg" alt="A responder placing the Split-AID on the chest of a collapsed man on a wooden floor" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">2024 · Medical Design</span><p>A concept for a compact, two-part automated defibrillator that splits apart for faster pad placement and easier one-person use under pressure.</p></div>
+    <h1>Split-AID Defibrillator</h1>
+    <span class="hcap mono">In use: one responder, no training, under pressure</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <span class="mono">Details</span>
+      <div><p class="p-about">A two-part defibrillator concept that splits apart so pads can be placed faster under pressure, designed for a single first responder to use with no training. The unit splits in two so both pads go straight onto the chest, turning the sequence into three physical actions: split, peel, stick.</p><dl class="p-table"><div><dt>Discipline</dt><dd>Medical design</dd></div><div><dt>Type</dt><dd>Concept study</dd></div><div><dt>Tools</dt><dd>CAD, Rendering</dd></div><div><dt>Year</dt><dd>2024</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:2.4639"><div class="shot" style="aspect-ratio:1535/623;width:min(100%, calc(80vh * 1535 / 623))"><img src="images/splitaid-studio-render.jpg" alt="Studio render of the Split-AID defibrillator, the two halves docked as one red unit" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Splits in two for faster pad placement</li><li>One-person operation under pressure</li><li>Split, peel, stick: a three-step sequence readable with no training</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">CAD</span><span class="chip">Rendering</span><span class="chip">Medical design</span><span class="chip">User research</span><span class="chip">Emergency response</span><span class="chip">Ergonomics</span><span class="chip">Human factors</span><span class="chip">Prototyping</span><span class="chip">Design for manufacture</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="wide rise" style="--r:1.8713;--mw:1476px;"><div class="shot" style="aspect-ratio:1920/1026"><img src="images/splitaid-instructions.png" alt="Instruction system: split, peel, stick panels alongside the DRSABC basic life support sequence" loading="lazy" decoding="async"></div><figcaption>Instruction system: split, peel, stick, beside the Basic Life Support sequence</figcaption></figure><figure class="pair rise" style="--r:2.6224;"><div class="shot" style="aspect-ratio:1243/474"><img src="images/splitaid-technical-drawing.png" alt="Dimensioned drawing of the enclosure with a section view through the housing" loading="lazy" decoding="async"></div><figcaption>Enclosure profile: split-line, section view and key dimensions (mm)</figcaption></figure><figure class="pair rise" style="--r:2.3430;"><div class="shot" style="aspect-ratio:1134/484"><img src="images/splitaid-vitals-display.png" alt="Vitals display showing ECG, respiration, SpO2, CO2 and blood pressure beside a map for responders" loading="lazy" decoding="async"></div><figcaption>Vitals display: feedback the moment pads make contact, with location for emergency services</figcaption></figure></section>
+    
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#blender" data-open="blender">
+            <div class="w-meta mono"><span>Blender · 3D Visualisation</span></div>
+            <div class="w-frame"><img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet with textured shell and Mips badge" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Blender Render Studies</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#rooftop-green" data-open="rooftop-green">
+            <div class="w-meta mono"><span>Systems · Sustainable Design</span></div>
+            <div class="w-frame"><img src="images/rooftop-card.jpg" alt="Rendered views of the Roof Top Green rooftop garden" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Roof Top Green</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#neo-shoreline" data-open="neo-shoreline">
+            <div class="w-meta mono"><span>2024 · Sustainable Business</span></div>
+            <div class="w-frame"><img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Neo Shoreline</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="blender" role="dialog" aria-modal="true" aria-label="Blender Render Studies" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">05 · 3D Visualisation</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/blender-helmet-hero.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/blender-helmet-hero.jpg" alt="Final Blender render of a yellow ski helmet, three-quarter view, showing the textured shell, vents and Mips badge" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">Blender · 3D Visualisation</span><p>The full CAD-to-render pipeline, from sculpt and UVs through shading and studio lighting to final render, applied across sneaker and ski-helmet studies.</p></div>
+    <h1>Blender Render Studies</h1>
+    <span class="hcap mono">Final render: textured shell, moulded vents and webbing retention system</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <span class="mono">Details</span>
+      <div><p class="p-about">A render series built at RMIT covering the full Blender pipeline: sculpting, UVs, shading, studio lighting and final render, applied across a sneaker and a ski helmet. A collection of product visualisation, lighting and material studies exploring form, fabric shading and studio lighting setups.</p><dl class="p-table"><div><dt>Discipline</dt><dd>3D &amp; rendering</dd></div><div><dt>Tools</dt><dd>Blender</dd></div><div><dt>Focus</dt><dd>Lighting · CMF</dd></div><div><dt>Type</dt><dd>Ongoing series</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:0.7568"><div class="shot" style="aspect-ratio:1500/1982;width:min(100%, calc(80vh * 1500 / 1982))"><img src="images/blender-helmet-on-head.jpg" alt="Final render of the yellow ski helmet worn on a head, profile view" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Full sculpt-to-render pipeline in Blender</li><li>Studio lighting and material/CMF studies</li><li>UV unwrapping and texture mapping across complex, seamed forms</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">Blender</span><span class="chip">Sculpting</span><span class="chip">UV unwrapping</span><span class="chip">Texture mapping</span><span class="chip">Shading &amp; materials</span><span class="chip">Lighting</span><span class="chip">Rendering</span><span class="chip">CMF</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="pair rise" style="--r:1.8570;"><div class="shot" style="aspect-ratio:2000/1077"><img src="images/blender-sneaker-render-front.jpg" alt="Final Blender render of a pink knit sneaker, three-quarter view" loading="lazy" decoding="async"></div><figcaption>Final render: knit upper, moulded sole and inflated air unit</figcaption></figure><figure class="pair rise" style="--r:2.2573;"><div class="shot" style="aspect-ratio:2000/886"><img src="images/blender-sneaker-render-side.jpg" alt="Final Blender render of the sneaker pair from the side" loading="lazy" decoding="async"></div><figcaption>Final render: side profile, studio three-point lighting</figcaption></figure><figure class="pair rise" style="--r:1.5519;"><div class="shot" style="aspect-ratio:1600/1031"><img src="images/blender-sneaker-sculpt.jpg" alt="Blender viewport: the sneaker sculpt in matcap shading over a photo reference" loading="lazy" decoding="async"></div><figcaption>Viewport: sculpting the upper over photo reference</figcaption></figure><figure class="pair rise" style="--r:1.5385;"><div class="shot" style="aspect-ratio:1600/1040"><img src="images/blender-sneaker-straps.jpg" alt="Blender viewport: strap and midsole detail modelled on the sneaker" loading="lazy" decoding="async"></div><figcaption>Viewport: strap, clip and midsole detail</figcaption></figure><figure class="pair rise" style="--r:0.7568;"><div class="shot" style="aspect-ratio:1400/1850"><img src="images/blender-helmet-render.jpg" alt="Final render of the yellow Smith ski helmet with Mips badge" loading="lazy" decoding="async"></div><figcaption>Final render: shell, vents and retention system</figcaption></figure><figure class="pair rise" style="--r:0.8600;"><div class="shot" style="aspect-ratio:1400/1628"><img src="images/blender-helmet-detail.jpg" alt="Close-up render of the helmet shell showing textured paint and the vent lip" loading="lazy" decoding="async"></div><figcaption>Close-up: CMF study of the textured shell finish</figcaption></figure><figure class="pair rise" style="--r:1.1636;"><div class="shot" style="aspect-ratio:1600/1375"><img src="images/blender-helmet-headform.jpg" alt="Blender viewport: the helmet mesh fitted over a headform, matcap with wireframe" loading="lazy" decoding="async"></div><figcaption>Viewport: fitting the shell to a headform</figcaption></figure><figure class="pair rise" style="--r:1.5249;"><div class="shot" style="aspect-ratio:1624/1065"><img src="images/blender-shading-workspace.jpg" alt="Blender shading workspace: node editor, viewport and camera preview of the helmet" loading="lazy" decoding="async"></div><figcaption>Shading workspace: noise and bump nodes driving the shell finish</figcaption></figure></section>
+    
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#rooftop-green" data-open="rooftop-green">
+            <div class="w-meta mono"><span>Systems · Sustainable Design</span></div>
+            <div class="w-frame"><img src="images/rooftop-card.jpg" alt="Rendered views of the Roof Top Green rooftop garden" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Roof Top Green</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#neo-shoreline" data-open="neo-shoreline">
+            <div class="w-meta mono"><span>2024 · Sustainable Business</span></div>
+            <div class="w-frame"><img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Neo Shoreline</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#impact" data-open="impact">
+            <div class="w-meta mono"><span>2026 · Wearable · Honours</span></div>
+            <div class="w-frame"><img src="images/mouthguard-card.jpg" alt="The concussion detection mouthguard on an AFL ground, LED strip lit" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Concussion Detection Mouthguard</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="rooftop-green" role="dialog" aria-modal="true" aria-label="Roof Top Green" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">06 · Sustainable Design</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/rooftop-renders.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/rooftop-renders.jpg" alt="Four rendered views of the Roof Top Green rooftop garden: pergola, planting beds, pond and paved paths" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">Systems · Sustainable Design</span><p>A systems-mapping project transforming a high-emission student accommodation rooftop into a metabolic, participatory ecological garden.</p></div>
+    <h1>Roof Top Green</h1>
+    <span class="hcap mono">Concept renders: pergola, native planting beds, pond and the paved circulation loop</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <span class="mono">Details</span>
+      <div><p class="p-about">Roof Top Green reframes how CO₂ emissions form inside D2, a transient student accommodation building with low resident agency and no green infrastructure. Systems mapping across actor relationships, metabolic flows, pain points, an iceberg model and causal loops surfaced two leverage points: resident participation and building metabolism. The response is a rooftop garden of native plants, a pond, insect and bird habitat, and a shaded pergola that sequesters carbon while turning residents into active caretakers of the building’s ecology.</p><dl class="p-table"><div><dt>Discipline</dt><dd>Systems &amp; sustainable design</dd></div><div><dt>Focus</dt><dd>Rooftop garden</dd></div><div><dt>Lens</dt><dd>Metabolism · participation</dd></div><div><dt>Type</dt><dd>RMIT studio brief</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:0.7453"><div class="shot" style="aspect-ratio:1036/1390;width:min(100%, calc(80vh * 1036 / 1390))"><img src="images/rooftop-site.jpg" alt="D2 student accommodation, the project site: a multi-storey apartment building in Melbourne" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Full systems mapping: actors, metabolism, pain points, iceberg &amp; causal loops</li><li>Native plants, pond and habitat structures for CO₂ sequestration</li><li>Designed to build resident participation, not just infrastructure</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">Systems mapping</span><span class="chip">Leverage-point analysis</span><span class="chip">Sustainable design</span><span class="chip">CAD</span><span class="chip">Rendering</span><span class="chip">Stakeholder research</span><span class="chip">Behaviour change</span><span class="chip">Concept visualisation</span><span class="chip">Service design</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="wide rise" style="--r:1.3968;--mw:1760px;"><div class="shot" style="aspect-ratio:2288/1638"><img src="images/rooftop-systems-map.png" alt="Systems map of the D2 building: actors, infrastructure, technology and CO2 emissions, with the bio-mediation leverage path picked out in red" loading="lazy" decoding="async"></div><figcaption>Systems map: actors and flows around D2&#x27;s emissions, with the bio-mediation leverage path in red</figcaption></figure><figure class="wide rise" style="--r:1.9710;--mw:1253px;"><div class="shot" style="aspect-ratio:1630/827"><img src="images/rooftop-causal-loop.png" alt="Causal loop diagram: plants, pond and insects feed the rooftop garden, raising biodiversity and CO2 sequestered, lowering emissions" loading="lazy" decoding="async"></div><figcaption>Causal loop: garden to biodiversity to sequestration, closed by resident maintenance</figcaption></figure></section>
+    
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#neo-shoreline" data-open="neo-shoreline">
+            <div class="w-meta mono"><span>2024 · Sustainable Business</span></div>
+            <div class="w-frame"><img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Neo Shoreline</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#impact" data-open="impact">
+            <div class="w-meta mono"><span>2026 · Wearable · Honours</span></div>
+            <div class="w-frame"><img src="images/mouthguard-card.jpg" alt="The concussion detection mouthguard on an AFL ground, LED strip lit" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Concussion Detection Mouthguard</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#ducky" data-open="ducky">
+            <div class="w-meta mono"><span>2025 · Art Toy</span></div>
+            <div class="w-frame"><img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Ducky, Backpacking Art Toy</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<div class="proj" id="neo-shoreline" role="dialog" aria-modal="true" aria-label="Neo Shoreline" aria-hidden="true">
+  <div class="proj-bar"><a class="back" href="#" data-close>← All work</a><span class="mono">07 · Sustainable Business</span></div>
+  <header class="p-hero">
+    <img class="p-hero-bg" src="images/neobean-hero.jpg" alt="" aria-hidden="true" decoding="async">
+    <img src="images/neobean-hero.jpg" alt="Render of the NeoBean Bag in navy neoprene, showing the seamed panel construction" loading="lazy" decoding="async">
+    <div class="mid"><span class="tag mono">2024 · Sustainable Business</span><p>A business plan for premium beach and leisure products made from up-cycled neoprene wetsuit offcuts, starting with the NeoBean Bag, a water-resistant beanbag built almost entirely from waste material.</p></div>
+    <h1>Neo Shoreline</h1>
+    <span class="hcap mono">The NeoBean Bag: panelled neoprene shell, seamed from up-cycled offcuts</span>
+  </header>
+  <div class="p-body">
+    <section class="p-row">
+      <span class="mono">Details</span>
+      <div><p class="p-about">Neoprene can’t be recycled and takes centuries to break down, yet manufacturing wetsuits and other neoprene goods leaves large amounts of offcut waste. Neo Shoreline is a business plan built around sourcing that waste from surf/dive shops, wetsuit manufacturers and social media call-outs, and turning it into the NeoBean Bag, a beanbag whose outer panels use higher-grade offcuts and whose filling is shredded from lower-grade scrap. The plan covers user personas, market analysis, sourcing, manufacturing process and financials.</p><dl class="p-table"><div><dt>Role</dt><dd>Marketing &amp; material sourcing</dd></div><div><dt>Team</dt><dd>4-person venture</dd></div><div><dt>Year</dt><dd>2024</dd></div></dl></div>
+    </section>
+    <section class="p-split">
+      <figure style="--r:1.4136"><div class="shot" style="aspect-ratio:834/590;width:min(100%, calc(80vh * 834 / 590))"><img src="images/neobean-panel-study.jpg" alt="Panel study: the flat cutting pattern for the NeoBean Bag mapped onto the assembled form, each panel colour-coded" loading="lazy" decoding="async"></div></figure>
+      <div>
+        <span class="mono" style="color:var(--muted)">Highlights</span>
+        <ul class="p-high" style="margin:18px 0 56px"><li>Full-use design: high-grade offcuts for panels, low-grade shredded for filling</li><li>3-channel neoprene sourcing: shops, manufacturers, social call-outs</li><li>User personas &amp; market analysis for beach/outdoor buyers</li><li>Costed financial plan targeting $100k in seed funding</li></ul>
+        <span class="mono" style="color:var(--muted)">Tools &amp; skills</span>
+        <div class="chips" style="margin-top:18px"><span class="chip">Market analysis</span><span class="chip">User personas</span><span class="chip">Sustainability</span><span class="chip">Business planning</span><span class="chip">Circular design</span><span class="chip">Material research</span><span class="chip">Service design</span><span class="chip">Product-service systems</span></div>
+      </div>
+    </section>
+    <section class="p-gal"><figure class="pair rise" style="--r:1.7835;"><div class="shot" style="aspect-ratio:626/351"><img src="images/neobean-neoprene-source.jpg" alt="A surfer in a neoprene wetsuit at the water&#x27;s edge, the source of the offcut material" loading="lazy" decoding="async"></div><figcaption>The material: wetsuit neoprene, the offcut stream the product is built from</figcaption></figure><figure class="pair rise" style="--r:1.4160;"><div class="shot" style="aspect-ratio:514/363"><img src="images/neobean-colourway.jpg" alt="Render of the NeoBean Bag in a black and red colourway" loading="lazy" decoding="async"></div><figcaption>Colourway study: panels mixed from whatever grade of offcut comes in</figcaption></figure></section>
+    
+    <section class="p-more"><h2>More work</h2><div class="list"><a class="w-link" href="#impact" data-open="impact">
+            <div class="w-meta mono"><span>2026 · Wearable · Honours</span></div>
+            <div class="w-frame"><img src="images/mouthguard-card.jpg" alt="The concussion detection mouthguard on an AFL ground, LED strip lit" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Concussion Detection Mouthguard</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#ducky" data-open="ducky">
+            <div class="w-meta mono"><span>2025 · Art Toy</span></div>
+            <div class="w-frame"><img src="images/ducky-finished-model.jpg" alt="Ducky, the finished hand-painted art toy, photographed outdoors" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>Ducky, Backpacking Art Toy</span><span class="arrow" aria-hidden="true">→</span></div></a><a class="w-link" href="#uvc-cleaner" data-open="uvc-cleaner">
+            <div class="w-meta mono"><span>UV-C · Medical Design</span></div>
+            <div class="w-frame"><img src="images/uvc-card.jpg" alt="The UVC tool cleaner in use on a clinical bench" loading="lazy" decoding="async"></div>
+            <div class="w-title"><span>UVC Tool Cleaner</span><span class="arrow" aria-hidden="true">→</span></div></a></div></section>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   LOADER — real image loading drives the bar, with a short minimum so the
+   lamp has time to come up. At 100% the room settles into the page.
+   ===================================================================== */
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  var root = document.documentElement;
+  var box = intro.querySelector('.intro-box');
+  var pct = intro.querySelector('.loadbar-pct');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AR = 1600 / 2134, MIN = reduced ? 900 : 3000, MAX = 9000;
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
+  /* same framing as the page backdrop, so the hand-over is seamless */
+  function fit() {
+    var W = window.innerWidth, H = window.innerHeight, w = Math.max(W, H * AR), h = w / AR;
+    if (h < H) { h = H; w = h * AR; }
+    var x = (W - w) * 0.5, y = (H - h) * 0.48;
+    box.style.setProperty('--iw', w + 'px'); box.style.setProperty('--ih', h + 'px');
+    box.style.setProperty('--ix', x + 'px'); box.style.setProperty('--iy', y + 'px');
+    box.style.transformOrigin = (W / 2 - x) + 'px ' + (H / 2 - y) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit, { passive: true });
+
+  /* what we wait for: the studio photo and every image in the hero */
+  var watched = [], loaded = 0;
+  function watch() {
+    var imgs = [].slice.call(document.querySelectorAll('.intro-dark, .hero-stage img'));
+    imgs.forEach(function (im) {
+      if (watched.indexOf(im) > -1) return;
+      watched.push(im);
+      var done = function () { loaded++; };
+      if (im.getAttribute('src') && im.complete && im.naturalWidth) done();
+      else { im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); }
+    });
+  }
+
+  var t0 = performance.now(), last = t0, shown = 0, finished = false, raf = 0;
+  function frame(now) {
+    var tp = Math.min(1, (now - t0) / MIN);
+    var lp = watched.length ? loaded / watched.length : 0;
+    if (now - t0 > MAX) lp = 1;                                  /* never hang on a slow image */
+    var target = Math.min(tp, lp);
+    var dt = Math.min(100, now - last); last = now;
+    shown += (target - shown) * (reduced ? 1 : 1 - Math.pow(0.88, dt / 16.7));   /* same speed at any frame rate */
+    if (target >= 1 && shown > 0.995) shown = 1;
+    var eased = shown * shown * (3 - 2 * shown);
+    intro.style.setProperty('--lp', eased.toFixed(4));
+    var n = Math.floor(shown * 100);
+    pct.textContent = n + '%';
+    intro.setAttribute('aria-valuenow', n);
+    if (shown >= 1) { complete(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function complete() {
+    if (finished) return;
+    finished = true;
+    intro.classList.add('done');
+    setTimeout(function () {
+      intro.classList.add('leaving');
+      setTimeout(function () {
+        root.classList.remove('intro-on');            /* name, photos and text fly in now */
+        window.removeEventListener('resize', fit);
+      }, reduced ? 0 : 450);
+      setTimeout(function () { intro.remove(); }, 1100);
+    }, reduced ? 150 : 450);
+  }
+  function skip() { cancelAnimationFrame(raf); shown = 1; intro.style.setProperty('--lp', 1); pct.textContent = '100%'; complete(); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !finished) skip(); });
+
+  function start() {
+    watch();
+    intro.classList.add('ready');
+    if (!raf) { t0 = last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  /* images may get their src late when they are built into the file */
+  if (document.querySelector('.intro-dark').getAttribute('src')) start();
+  document.addEventListener('DOMContentLoaded', function () { watch(); if (!raf) start(); });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var introDone = function () { return !root.classList.contains('intro-on'); };
+  var whenIntroDone = function (fn) {
+    if (introDone()) { fn(); return; }
+    new MutationObserver(function (r, mo) { if (introDone()) { mo.disconnect(); fn(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  };
+
+  /* ---------------- Backdrop sinks back as you scroll ---------------- */
+  var bgTick = false;
+  function bg() {
+    bgTick = false;
+    var p = clamp(window.scrollY / (window.innerHeight * 1.6), 0, 1);
+    p = p * p * (3 - 2 * p);
+    /* the studio comes back up as the contact section arrives */
+    var ct = document.getElementById('contact');
+    if (ct) {
+      var c = clamp((window.innerHeight - ct.getBoundingClientRect().top) / (window.innerHeight * 0.9), 0, 1);
+      p *= 1 - c * c * (3 - 2 * c);
+    }
+    root.style.setProperty('--bg-progress', p.toFixed(4));
+  }
+  if (!reduced) window.addEventListener('scroll', function () { if (!bgTick) { bgTick = true; requestAnimationFrame(bg); } }, { passive: true });
+  else root.style.setProperty('--bg-progress', '.5');
+
+  /* ---------------- Hero: the work orbits the name ---------------- */
+  var stage = document.querySelector('.hero-stage'), track = document.querySelector('.hero-track');
+  var orbs = [].slice.call(document.querySelectorAll('.orb'));
+  var N = orbs.length, t0 = performance.now(), heroRaf = 0, hovering = null, drift = 0, lastT = t0, driftFrom = Infinity;
+  function heroP() {
+    var r = track.getBoundingClientRect(), span = track.offsetHeight - stage.offsetHeight;
+    return clamp(-r.top / span, 0, 1);
+  }
+  function placeOrbs(now) {
+    var W = stage.clientWidth, H = stage.clientHeight, small = W < 700;
+    var rx = W * (small ? 0.38 : 0.41), ry = H * (small ? 0.34 : 0.35), cx = W / 2, cy = H * 0.47;
+    var ow = small ? clamp(W * 0.3, 96, 150) : clamp(Math.min(W * 0.12, H * 0.26), 110, 460);
+    var dt = now - lastT; lastT = now;
+    if (!reduced && !hovering && now > driftFrom) drift += dt * 0.000045;
+    var spin = heroP() * Math.PI * 1.25 + drift;
+    orbs.forEach(function (o, i) {
+      var a = (+o.getAttribute('data-slot') / N) * Math.PI * 2 + Math.PI / 2 + spin;   /* slot 0 = front and centre */
+      var d = Math.sin(a);                 /* -1 = far, +1 = near */
+      var s = 0.74 + (d + 1) * 0.2;
+      o.style.setProperty('--ow', ow + 'px');
+      o.style.setProperty('--x', (cx + Math.cos(a) * rx).toFixed(1) + 'px');
+      o.style.setProperty('--y', (cy + d * ry).toFixed(1) + 'px');
+      o.style.setProperty('--s', s.toFixed(3));
+      o.style.setProperty('--b', (0.5 + (d + 1) * 0.24).toFixed(3));
+      o.classList.toggle('front', d > 0.15);
+      o.classList.toggle('flip', Math.cos(a) > 0.35);
+    });
+  }
+  function heroLoop(now) {
+    placeOrbs(now);
+    var r = track.getBoundingClientRect();
+    heroRaf = (r.bottom > 0) ? requestAnimationFrame(heroLoop) : 0;
+  }
+  function kickHero() { if (!heroRaf) { lastT = performance.now(); heroRaf = requestAnimationFrame(heroLoop); } }
+  if (stage) {
+    placeOrbs(t0);
+    window.addEventListener('scroll', kickHero, { passive: true });
+    window.addEventListener('resize', kickHero, { passive: true });
+    orbs.forEach(function (o) {
+      o.addEventListener('pointerenter', function () { hovering = o; stage.classList.add('peek'); });
+      o.addEventListener('pointerleave', function () { hovering = null; stage.classList.remove('peek'); });
+      o.addEventListener('focus', function () { stage.classList.add('peek'); });
+      o.addEventListener('blur', function () { stage.classList.remove('peek'); });
+    });
+    /* each photo flies in from beyond the edge on its own line out from the centre */
+    whenIntroDone(function () {
+      drift = 0; lastT = performance.now();
+      driftFrom = lastT + 2600;                      /* photos land in their places first, then the slow spin begins */
+      placeOrbs(lastT);
+      var W = stage.clientWidth, H = stage.clientHeight;
+      orbs.forEach(function (o, i) {
+        var x = parseFloat(o.style.getPropertyValue('--x')) - W / 2, y = parseFloat(o.style.getPropertyValue('--y')) - H * 0.47;
+        var len = Math.hypot(x, y) || 1, f = o.querySelector('.orb-fly');
+        f.style.setProperty('--fx', (x / len * W * 0.75).toFixed(0) + 'px');
+        f.style.setProperty('--fy', (y / len * H * 0.75).toFixed(0) + 'px');
+        f.style.setProperty('--fr', ((i % 2 ? 1 : -1) * (6 + i * 2)) + 'deg');
+        f.style.setProperty('--fd', (0.35 + i * 0.07).toFixed(2) + 's');
+      });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add('orbits-on'); }); });
+      kickHero();
+    });
+  }
+
+  /* ---------------- Scroll-in rises ---------------- */
+  var rises = document.querySelectorAll('.rise');
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    rises.forEach(function (el) { io.observe(el); });
+  } else rises.forEach(function (el) { el.classList.add('in'); });
+
+  /* ---------------- About: words light up as you read down ---------------- */
+  var rt = document.querySelector('.reveal-text');
+  if (rt) {
+    var text = rt.textContent.trim().replace(/\s+/g, ' ');
+    rt.setAttribute('aria-label', text);
+    rt.textContent = '';
+    var words = text.split(' ').map(function (w, i) {
+      var s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.setAttribute('aria-hidden', 'true');
+      rt.appendChild(s); rt.appendChild(document.createTextNode(' ')); return s;
+    });
+    var lit = -1, rtTick = false;
+    var paint = function () {
+      rtTick = false;
+      var r = rt.getBoundingClientRect(), vh = window.innerHeight;
+      var p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.25), 0, 1);
+      var n = Math.round(p * words.length);
+      if (n === lit) return;
+      lit = n;
+      words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    if (reduced) words.forEach(function (w) { w.classList.add('on'); });
+    else { window.addEventListener('scroll', function () { if (!rtTick) { rtTick = true; requestAnimationFrame(paint); } }, { passive: true }); paint(); }
+  }
+
+  /* ---------------- Work: filters and the Grid / Full switch ---------------- */
+  var work = document.querySelector('.work');
+  var items = [].slice.call(document.querySelectorAll('.work-item'));
+  var chips = [].slice.call(document.querySelectorAll('.filters .chipbtn'));
+  /* alternate tall and short frames across whatever is showing, so the rows stagger */
+  /* tall and short frames in a checkerboard, whatever the number of columns */
+  var stagger = function () {
+    var list = document.querySelector('.work-list');
+    var cols = Math.max(1, getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length);
+    items.filter(function (i) { return !i.hidden; }).forEach(function (i, k) {
+      i.classList.toggle('tall', (Math.floor(k / cols) + (k % cols)) % 2 === 0);   /* first card tall, then alternating */
+    });
+  };
+  stagger();
+  window.addEventListener('resize', function () { requestAnimationFrame(stagger); }, { passive: true });
+  var has = function (el, tag) { return tag === 'all' || (' ' + el.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') > -1; };
+  chips.forEach(function (c) {
+    var tag = c.getAttribute('data-filter');
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = items.filter(function (i) { return has(i, tag); }).length; c.appendChild(n);
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      var first = new Map();
+      items.forEach(function (i) { if (!i.hidden) first.set(i, i.getBoundingClientRect()); });
+      items.forEach(function (i) { i.hidden = !has(i, tag); });
+      stagger();
+      if (reduced) return;
+      items.forEach(function (i, k) {
+        if (i.hidden) return;
+        var was = first.get(i), now = i.getBoundingClientRect();
+        if (was) {
+          var dx = was.left - now.left, dy = was.top - now.top;
+          if (dx || dy) i.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' });
+        } else {
+          i.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: k * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        }
+      });
+    });
+  });
+  var viewBtns = [].slice.call(document.querySelectorAll('.views button'));
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-view');
+      if (work.getAttribute('data-view') === v) return;
+      viewBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var apply = function () {
+        work.setAttribute('data-view', v);
+        var top = work.getBoundingClientRect().top + window.scrollY - 70;
+        if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'auto' });
+      };
+      var list = work.querySelector('.work-list');
+      if (reduced || !list.animate) { apply(); return; }
+      var out = list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+      out.onfinish = function () { apply(); out.cancel(); list.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' }); };
+    });
+  });
+  /* Full view: the blurred light behind each frame drifts slightly as it passes */
+  var fulls = [].slice.call(document.querySelectorAll('.w-full'));
+  if (!reduced) window.addEventListener('scroll', function () {
+    if (work.getAttribute('data-view') !== 'full') return;
+    var vh = window.innerHeight;
+    fulls.forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;
+      f.querySelector('.blur').style.transform = 'translateY(' + (p * 60).toFixed(1) + 'px) scale(1.08)';
+    });
+  }, { passive: true });
+
+  /* ---------------- Project pages, with their own links (#impact, #ducky …) ---------------- */
+  var pages = {};
+  document.querySelectorAll('.proj').forEach(function (p) { pages[p.id] = p; });
+  var current = null, returnTo = null, savedY = 0;
+  function openProj(id, push) {
+    var p = pages[id];
+    if (!p) return;
+    if (current && current !== p) { current.classList.remove('open'); current.setAttribute('aria-hidden', 'true'); }
+    if (!current) { savedY = window.scrollY; returnTo = document.activeElement; }
+    current = p;
+    if (introDone() === false) { var i = document.getElementById('intro'); if (i) { root.classList.remove('intro-on'); i.remove(); } }
+    p.classList.add('open'); p.removeAttribute('aria-hidden');
+    p.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    var b = p.querySelector('.back'); if (b) b.focus({ preventScroll: true });
+    if (push && location.hash !== '#' + id) history.pushState({ p: id }, '', '#' + id);
+    heroPar(p);
+  }
+  function closeProj(push) {
+    if (!current) return;
+    current.classList.remove('open'); current.setAttribute('aria-hidden', 'true');
+    current = null;
+    document.body.style.overflow = '';
+    window.scrollTo(0, savedY);
+    if (returnTo && returnTo.focus) returnTo.focus({ preventScroll: true });
+    if (push && location.hash) history.pushState({}, '', location.pathname + location.search);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-open]');
+    if (a) { e.preventDefault(); openProj(a.getAttribute('data-open'), true); return; }
+    var c = e.target.closest && e.target.closest('[data-close]');
+    if (c) { e.preventDefault(); closeProj(true); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) closeProj(true); });
+  window.addEventListener('popstate', function () {
+    var id = location.hash.slice(1);
+    if (pages[id]) openProj(id, false); else closeProj(false);
+  });
+  function heroPar(p) {
+    if (reduced || p._par) return;
+    p._par = true;
+    var hero = p.querySelector('.p-hero');
+    p.addEventListener('scroll', function () {
+      hero.style.setProperty('--hp', clamp(p.scrollTop / hero.offsetHeight, 0, 1).toFixed(3));
+    }, { passive: true });
+  }
+  if (pages[location.hash.slice(1)]) openProj(location.hash.slice(1), false);
+
+  /* ---------------- Email: copy it, with the mail app one tap away ---------------- */
+  var toast = document.createElement('div');
+  toast.className = 'copy-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  var tt = 0;
+  function show(addr, href) {
+    toast.innerHTML = '';
+    var s = document.createElement('span'); s.textContent = 'Email copied: ' + addr;
+    var a = document.createElement('a'); a.href = href; a.textContent = 'Open mail app';
+    toast.appendChild(s); toast.appendChild(a); toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  }
+  function legacy(t) {
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok;
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (l) {
+    l.addEventListener('click', function (e) {
+      if (toast.contains(l)) return;
+      var href = l.getAttribute('href'), addr = href.slice(7).split('?')[0];
+      e.preventDefault();
+      var fb = function () { if (legacy(addr)) show(addr, href); else location.href = href; };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(function () { show(addr, href); }, fb); else fb();
+    });
+  });
+
+
+  /* ---------------- Hand-drawn bits draw themselves as they come into view ---------------- */
+  var draws = [].slice.call(document.querySelectorAll('[data-draw]'));
+  whenIntroDone(function () {
+    if (!('IntersectionObserver' in window) || reduced) { draws.forEach(function (d) { d.classList.add('drawn'); }); return; }
+    var dio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        setTimeout(function () { el.classList.add('drawn'); }, el.classList.contains('hero-hint') ? 1700 : 250);
+        dio.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    draws.forEach(function (d) { dio.observe(d); });
+  });
+
+  /* once the name has risen in, stop clipping it so no stroke of the handwriting is ever cut */
+  var hn = document.querySelector('.hero-name'), chs = document.querySelectorAll('.hero-name .ch');
+  if (hn && chs.length) {
+    if (reduced) hn.classList.add('landed');
+    else chs[chs.length - 1].addEventListener('animationend', function () { hn.classList.add('landed'); }, { once: true });
+  }
+})();
+</script>
+</body>
+</html>
