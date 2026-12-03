@@ -1,6 +1,6 @@
 # Updating the GitHub site
 
-1. Open the repo **Folio_website** on GitHub.
+1. Open the repo **Website_folio** on GitHub.
 2. Delete the old files you're replacing, including **resume-data.js** (no longer used; the resume PDF is now a real file).
    - Quickest way: on github.com press `.` to open the web editor, select the old files, delete, commit.
 3. Click **Add file → Upload files** and drag in everything from this folder:

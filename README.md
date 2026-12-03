@@ -1,6 +1,6 @@
 # Archie Ballinger, Industrial Design Folio
 
-Live site: https://archiebal0019-tech.github.io/Folio_website/
+Live site: https://archiebal0019-tech.github.io/Website_folio/
 
 ## Files
 
